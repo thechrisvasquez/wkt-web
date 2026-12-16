@@ -59,8 +59,8 @@ Shorts:
 
 ## 2. Home (`/`)
 
-**SEO title:** Wanna Know Tech | Plain-English Home Lab & Tech Explainers
-**Meta description:** Plain-English explainers on home labs, mini PCs, virtualization and backups. Short videos, no jargon, no server rack required.
+**SEO title:** Wanna Know Tech | Home Lab & Tech Explainers
+**Meta description:** Explainers on home labs, mini PCs, virtualization and backups. Short videos, no jargon, no server rack required.
 
 **Headline:** Tech, explained plainly.
 
@@ -202,7 +202,7 @@ Cards: the same six as the Home page "Browse by topic" section.
 ## 5. Topic: Home Labs & Self-Hosting (`/topics/home-labs/`)
 
 **SEO title:** Home Labs & Self-Hosting Explained | Wanna Know Tech
-**Meta description:** What a home lab is, how client-and-server apps work, and a simple weekend plan to start self-hosting. Plain-English videos.
+**Meta description:** What a home lab is, how client-and-server apps work, and a simple weekend plan to start self-hosting, explained plainly.
 
 **Headline:** Home Labs & Self-Hosting
 
@@ -247,7 +247,7 @@ The specs that matter most are simple: enough RAM, an SSD, and wired Ethernet. G
 ## 7. Topic: Virtualization (`/topics/virtualization/`)
 
 **SEO title:** Virtualization Explained: Hypervisors, VMs & Containers | Wanna Know Tech
-**Meta description:** How one mini PC runs several separate computers. Hypervisors, virtual machines vs Linux containers, explained in plain English.
+**Meta description:** How one mini PC runs several separate computers. Hypervisors, virtual machines vs Linux containers, explained plainly.
 
 **Headline:** Virtualization
 
@@ -308,7 +308,7 @@ No videos here yet. (Placeholder line: "First videos on the way. Until then, the
 ## 10. Topic: AI, Robotics & Space (`/topics/ai-robotics-space/`)
 
 **SEO title:** AI, Robotics & Space Explained | Wanna Know Tech
-**Meta description:** AI, robotics and space launches explained in plain English, without the hype.
+**Meta description:** AI, robotics and space launches explained plainly, without the hype.
 
 **Headline:** AI, Robotics & Space
 
@@ -326,14 +326,14 @@ No videos here yet. (Placeholder line: "First videos on the way. Until then, the
 ## 11. About (`/about/`)
 
 **SEO title:** About | Wanna Know Tech
-**Meta description:** Wanna Know Tech makes plain-English home lab and tech explainers. One idea per video, no jargon.
+**Meta description:** Wanna Know Tech makes home lab and tech explainers. One idea per video, no jargon.
 
 **Headline:** About Wanna Know Tech
 
 **Subhead:** Curious first. Jargon optional.
 
 **Body:**
-Wanna Know Tech makes plain-English explainers about home labs and the tech around them. Each video takes one idea, like what a home lab is, what computer to start with, or what a hypervisor does, and explains it the way a friend who's done it before would.
+Wanna Know Tech makes explainers about home labs and the tech around them. Each video takes one idea, like what a home lab is, what computer to start with, or what a hypervisor does, and explains it the way a friend who's done it before would.
 
 No jargon for its own sake. No "you need a server rack." Just the mental model, the honest trade-offs, and a sensible next step.
 
@@ -387,7 +387,7 @@ Draft copy, only if a contact form is approved:
 ## 14. Footer (every page)
 
 Left: logo (small) + **Wanna Know Tech**
-Line: Plain-English home lab & tech explainers.
+Line: Home lab & tech explainers.
 Links: Videos (`/videos/`) · Topics (`/topics/`) · About (`/about/`) · Links (`/links/`)
 Social icons: YouTube · X · Instagram · TikTok (targets above)
 Bottom line: © 2026 Wanna Know Tech

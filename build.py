@@ -184,7 +184,7 @@ def page(path, title, desc, body, current=None, noindex=False):
 </main>
 <footer class="site-foot">
 <div class="wrap foot-grid">
-<div class="foot-brand"><img src="/assets/logo-96.png" width="44" height="44" alt="" loading="lazy"><div><strong>Wanna Know Tech</strong><p>{q("Plain-English home lab & tech explainers.")}</p></div></div>
+<div class="foot-brand"><img src="/assets/logo-96.png" width="44" height="44" alt="" loading="lazy"><div><strong>Wanna Know Tech</strong><p>{q("Home lab & tech explainers.")}</p></div></div>
 <nav aria-label="Footer"><ul class="foot-links">{foot_links}</ul><ul class="foot-social">{foot_social}</ul></nav>
 </div>
 <div class="wrap"><p class="wordmark" aria-hidden="true">Wanna Know Tech</p><p class="copy">{q("© 2026 Wanna Know Tech")}</p></div>
@@ -261,8 +261,8 @@ home = f"""
 </div>
 </section>
 """
-pages["index.html"] = page("/", q("Wanna Know Tech | Plain-English Home Lab & Tech Explainers"),
-    q("Plain-English explainers on home labs, mini PCs, virtualization and backups. Short videos, no jargon, no server rack required."), home, current="/")
+pages["index.html"] = page("/", q("Wanna Know Tech | Home Lab & Tech Explainers"),
+    q("Explainers on home labs, mini PCs, virtualization and backups. Short videos, no jargon, no server rack required."), home, current="/")
 
 # ---- Videos
 videos = hero(q("All the videos"), q("Full explainers and quick Shorts. New ones go up on YouTube first."),
@@ -287,7 +287,7 @@ def tvid(i, short=False, note=""):
 
 TOPIC_PAGES = {
  "home-labs": dict(title="Home Labs & Self-Hosting Explained | Wanna Know Tech",
-   desc="What a home lab is, how client-and-server apps work, and a simple weekend plan to start self-hosting. Plain-English videos.",
+   desc="What a home lab is, how client-and-server apps work, and a simple weekend plan to start self-hosting, explained plainly.",
    h1="Home Labs & Self-Hosting", sub="Your own small computer, doing jobs you'd otherwise rent.",
    body=["A home lab is a small, quiet computer at home running useful apps for you: photo storage, a password vault, media, and more. No blinking basement server room required.",
          "Self-hosting is the habit behind it. Instead of paying monthly rent for every app, you run the software yourself and keep your stuff close. It comes with homework, and we'll cover that too, starting with backups."],
@@ -301,7 +301,7 @@ TOPIC_PAGES = {
    vids=[tvid("gpNwP8ROpwk"), tvid("FmRiYB3d-IY", short=True)],
    nxt=("Got the box? Now make it act like several.", "Virtualization", "/topics/virtualization/")),
  "virtualization": dict(title="Virtualization Explained: Hypervisors, VMs & Containers | Wanna Know Tech",
-   desc="How one mini PC runs several separate computers. Hypervisors, virtual machines vs Linux containers, explained in plain English.",
+   desc="How one mini PC runs several separate computers. Hypervisors, virtual machines vs Linux containers, explained plainly.",
    h1="Virtualization", sub="One computer, many computers.",
    body=["A hypervisor is software that splits one physical machine's CPU, RAM and storage so several separate computers can run on it at the same time. Platforms like Proxmox or VirtualBox are examples of the idea.",
          "Those separate computers come in two flavors. A virtual machine is like a standalone house with its own operating system. A container is like an apartment that shares the host, so it starts fast and uses less memory."],
@@ -320,7 +320,7 @@ TOPIC_PAGES = {
    body=["3D printing, small single-board computers, electronics and a bit of code. The projects where you learn how something works by building it."],
    vids=None, nxt=None),
  "ai-robotics-space": dict(title="AI, Robotics & Space Explained | Wanna Know Tech",
-   desc="AI, robotics and space launches explained in plain English, without the hype.",
+   desc="AI, robotics and space launches explained plainly, without the hype.",
    h1="AI, Robotics & Space", sub="What's new, explained without the hype.",
    body=["How AI tools actually work, what robots can and can't do yet, and what's launching and why. Big topics, plain explanations."],
    vids=None, nxt=None),
@@ -370,7 +370,7 @@ for slug, t in TOPIC_PAGES.items():
 # ---- About
 about = hero(q("About Wanna Know Tech"), q("Curious first. Jargon optional."), path="/about/") + f"""<section class="sec wrap about-layout">
 <div class="prose reveal">
-<p class="lede">{q("Wanna Know Tech makes plain-English explainers about home labs and the tech around them. Each video takes one idea, like what a home lab is, what computer to start with, or what a hypervisor does, and explains it the way a friend who's done it before would.")}</p>
+<p class="lede">{q("Wanna Know Tech makes explainers about home labs and the tech around them. Each video takes one idea, like what a home lab is, what computer to start with, or what a hypervisor does, and explains it the way a friend who's done it before would.")}</p>
 <p>{q("No jargon for its own sake. No \"you need a server rack.\" Just the mental model, the honest trade-offs, and a sensible next step.")}</p>
 <p>{q("Topics include home labs and self-hosting, mini PCs, virtualization and backups, with maker projects, AI, robotics and space on the list too.")}</p>
 <p class="cta"><a class="btn primary" href="{YT}">{icon("youtube")}{q("Watch on YouTube")}</a><a class="btn ghost" href="/links/">{q("Follow along")} {icon("arrow")}</a></p>
@@ -378,7 +378,7 @@ about = hero(q("About Wanna Know Tech"), q("Curious first. Jargon optional."), p
 <div class="about-art reveal" aria-hidden="true"><div class="orbit"></div><img src="/assets/logo-512.png" width="320" height="320" alt="" loading="lazy"></div>
 </section>"""
 pages["about/index.html"] = page("/about/", q("About | Wanna Know Tech"),
-    q("Wanna Know Tech makes plain-English home lab and tech explainers. One idea per video, no jargon."), about, current="/about/")
+    q("Wanna Know Tech makes home lab and tech explainers. One idea per video, no jargon."), about, current="/about/")
 
 # ---- Links
 DESC = {"YouTube": "Full videos and Shorts", "X": "Quick tips and home lab talk", "Instagram": "Short clips and explainers", "TikTok": "Short clips and explainers"}
