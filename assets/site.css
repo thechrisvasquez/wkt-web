@@ -292,3 +292,11 @@ a:hover>.play,a:focus-visible>.play{transform:scale(1.12);background:var(--amber
 /* Interactive explainer embed */
 .explainer iframe{display:block;width:100%;aspect-ratio:16/10;min-height:820px;border:0;border-radius:var(--r);background:var(--navy-2)}
 @media (max-width:720px){.explainer iframe{aspect-ratio:auto;min-height:0;height:1480px}}
+
+/* one page per video */
+.watch .player{max-width:960px;margin-bottom:2rem}
+.watch .player iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
+.watch .player.short{max-width:340px}
+.watch .player.short .facade{aspect-ratio:9/16}
+.watch .player.short iframe{aspect-ratio:9/16;border-radius:24px}
+.watch .prose{margin-top:2rem}

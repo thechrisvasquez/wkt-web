@@ -1,0 +1,84 @@
+{
+  "videos": [
+    {
+      "id": "GsjmenB4mXc",
+      "title": "VMs vs. Containers in 38 Seconds",
+      "published": "2026-12-16T04:05:15+00:00",
+      "description": "A VM is a standalone house with its own OS. A container is an apartment that shares the host kernel, so it starts fast and uses less RAM.\n#HomeLab #selfhosting #techtips #shorts",
+      "short": true,
+      "summary": "A VM is a standalone house with its own OS. A container is an apartment that shares the host.",
+      "length": "0:38",
+      "curated": true
+    },
+    {
+      "id": "_8Q221w3Roc",
+      "title": "How 1 Tiny PC Acts Like 10 Servers",
+      "published": "2026-12-16T04:04:47+00:00",
+      "description": "One mini PC, several separate computers. Here's how a hypervisor splits CPU, RAM and storage between them.\n#HomeLab #selfhosting #techtips #shorts",
+      "short": true,
+      "summary": "How a hypervisor splits CPU, RAM and storage between several separate computers.",
+      "length": "0:42",
+      "curated": true
+    },
+    {
+      "id": "AL-qT3UPum0",
+      "title": "Snapshots Are NOT Backups",
+      "published": "2026-12-16T04:04:16+00:00",
+      "description": "A snapshot is an instant undo button. A real backup lives somewhere else, off the machine.\n#HomeLab #selfhosting #techtips #shorts",
+      "short": true,
+      "summary": "A snapshot is an instant undo button. A real backup lives somewhere else.",
+      "length": "0:24",
+      "curated": true
+    },
+    {
+      "id": "FmRiYB3d-IY",
+      "title": "The ~$70 Mini PC That Runs 24/7",
+      "published": "2026-12-16T04:03:40+00:00",
+      "description": "A retired office mini PC makes a quiet, cheap first home server that sips about as much power as one LED bulb.\n#HomeLab #minipc #selfhosting #shorts",
+      "short": true,
+      "summary": "A retired office mini PC makes a quiet, cheap first home server.",
+      "length": "0:36",
+      "curated": true
+    },
+    {
+      "id": "XUuZyE2uRKU",
+      "title": "Tired of Renting Every App Monthly? (What Is a Home Lab?)",
+      "published": "2026-12-16T04:02:47+00:00",
+      "description": "Stop paying monthly rent for photos, passwords and cloud storage. The full 3-minute breakdown is on the Wanna Know Tech channel.\n#HomeLab #selfhosting #techtips #shorts",
+      "short": true,
+      "summary": "Photos, passwords, cloud storage: the monthly rent adds up. A home lab is one way out.",
+      "length": "0:34",
+      "curated": true
+    },
+    {
+      "id": "rfV18WAyigo",
+      "title": "Hypervisors Explained: Turn 1 Mini PC Into 5+ Servers",
+      "published": "2026-12-16T00:19:40+00:00",
+      "description": "One mini PC can act like five or ten separate computers—without turning your room into a noisy server rack. In this video, we break down what a hypervisor actually is, how virtual machines and Linux containers differ, why a snapshot is NOT a backup, and what you need to get started on a single box.\n\nChapters:\n0:00 One Mini PC, Many Pretend Computers\n0:22 What a Hypervisor Actually Is\n0:42 Virtual Machines vs. Linux Containers\n1:26 Storage, Snapshots & Real Backups\n1:59 Managing Everything from a Web Browser (and Clustering)\n2:38 3 Honest Caveats & First-Hour Setup\n3:17 Quick Recap\n\n#Hypervisor #HomeLab #VirtualMachines #LinuxContainers #SelfHosting #WannaKnowTech",
+      "short": false,
+      "summary": "What a hypervisor is, how virtual machines and Linux containers differ, and why a snapshot is not a backup.",
+      "length": "3:44",
+      "curated": true
+    },
+    {
+      "id": "gpNwP8ROpwk",
+      "title": "Best Cheap Hardware for a Home Server (Under $70)",
+      "published": "2026-12-15T19:28:34+00:00",
+      "description": "You don't need $500+ enterprise server gear to start a home lab. Here are three beginner-friendly ways to get your first home server running for $0 to $70—plus the only three hardware specs that actually matter.\n\nChapters:\n0:00 Do You Need Enterprise Gear?\n0:14 Option 1: An Old Laptop\n0:25 Option 2: Raspberry Pi / Single-Board Computer\n0:35 Option 3: Retired Office Mini PC (The Sweet Spot)\n0:49 3 Specs That Matter (RAM, SSD, Wired Ethernet)\n1:08 One Smart Habit Before You Start\n1:18 Coming Up: What Is a Hypervisor?\n\n#HomeLab #MiniPC #HomeServer #SelfHosting #TechForBeginners #WannaKnowTech",
+      "short": false,
+      "summary": "An old laptop, a small single-board computer or a retired office mini PC: the pros, the cons and the specs that matter.",
+      "length": "1:29",
+      "curated": true
+    },
+    {
+      "id": "nbRw9xsCVmY",
+      "title": "What Is a Home Lab?",
+      "published": "2026-12-15T19:26:36+00:00",
+      "description": "Tired of paying monthly subscriptions for photo storage, password managers, and media apps? A home lab is just a small, quiet computer at home doing those jobs for you—no blinking basement server room required.\n\nIn this quick breakdown, you'll learn how client-and-server apps work, what a single mini PC can run on your home network, and a simple 3-step weekend plan to get started safely.\n\nChapters:\n0:00 What Is a Home Lab?\n0:24 How Apps Work (Client vs. Server)\n0:53 What One Small Box Can Run\n1:10 Your First Weekend Plan\n1:38 What to Keep in the Cloud\n\n#homelab #selfhosting #techforbeginners #homeserver #wannaknowtech",
+      "short": false,
+      "summary": "How client-and-server apps work, what one small box can run at home, and a simple weekend plan to start safely.",
+      "length": "1:57",
+      "curated": true
+    }
+  ]
+}

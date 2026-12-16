@@ -1,0 +1,66 @@
+{
+  "channel_id": "UCpZC5BlEc7tLnI27omCIzHQ",
+  "topics": {
+    "home-labs": [
+      "home lab",
+      "homelab",
+      "self-hosting",
+      "self hosting",
+      "self-hosted",
+      "selfhosted"
+    ],
+    "mini-pcs": [
+      "mini pc",
+      "mini pcs",
+      "minipc",
+      "home server",
+      "raspberry pi",
+      "single-board",
+      "single board",
+      "cheap hardware"
+    ],
+    "virtualization": [
+      "hypervisor",
+      "hypervisors",
+      "virtual machine",
+      "virtual machines",
+      "virtualization",
+      "vm",
+      "vms",
+      "container",
+      "containers",
+      "proxmox"
+    ],
+    "backups": [
+      "backup",
+      "backups",
+      "snapshot",
+      "snapshots"
+    ],
+    "maker-diy": [
+      "3d print",
+      "3d printing",
+      "3d printer",
+      "maker",
+      "diy",
+      "arduino",
+      "esp32",
+      "soldering",
+      "electronics"
+    ],
+    "ai-robotics-space": [
+      "ai",
+      "artificial intelligence",
+      "llm",
+      "robot",
+      "robots",
+      "robotics",
+      "space",
+      "rocket",
+      "rockets",
+      "nasa",
+      "spacex",
+      "satellite"
+    ]
+  }
+}

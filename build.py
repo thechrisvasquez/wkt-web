@@ -2,7 +2,8 @@
 """Generate the Wanna Know Tech hub site from the content kit.
 Copy below is taken verbatim from content/content.md.
 Run: python3 build.py   (writes the .html files; no dependencies)"""
-import html, os, re
+import html, json, os, re
+from datetime import datetime
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 KIT = os.path.join(ROOT, "content", "content.md")  # read-only copy of the content kit
@@ -25,18 +26,11 @@ def q(s):
 def watch(i): return f"https://www.youtube.com/watch?v={i}"
 def shorts(i): return f"https://www.youtube.com/shorts/{i}"
 
-REG = {  # id: (title, summary on /videos/, length)
- "rfV18WAyigo": ("Hypervisors Explained: Turn 1 Mini PC Into 5+ Servers", "What a hypervisor is, how virtual machines and Linux containers differ, and why a snapshot is not a backup.", "3:44"),
- "gpNwP8ROpwk": ("Best Cheap Hardware for a Home Server (Under $70)", "An old laptop, a small single-board computer or a retired office mini PC: the pros, the cons and the specs that matter.", "1:29"),
- "nbRw9xsCVmY": ("What Is a Home Lab?", "How client-and-server apps work, what one small box can run at home, and a simple weekend plan to start safely.", "1:57"),
-}
-SHORT = {
- "GsjmenB4mXc": ("VMs vs. Containers in 38 Seconds", "A VM is a standalone house with its own OS. A container is an apartment that shares the host.", "0:38"),
- "_8Q221w3Roc": ("How 1 Tiny PC Acts Like 10 Servers", "How a hypervisor splits CPU, RAM and storage between several separate computers.", "0:42"),
- "AL-qT3UPum0": ("Snapshots Are NOT Backups", "A snapshot is an instant undo button. A real backup lives somewhere else.", "0:24"),
- "FmRiYB3d-IY": ("The ~$70 Mini PC That Runs 24/7", "A retired office mini PC makes a quiet, cheap first home server.", "0:36"),
- "XUuZyE2uRKU": ("Tired of Renting Every App Monthly? (What Is a Home Lab?)", "Photos, passwords, cloud storage: the monthly rent adds up. A home lab is one way out.", "0:34"),
-}
+# Videos: content/videos.json, newest first. Curated videos keep their hand-written title, summary and length.
+VIDEOS = json.load(open(os.path.join(ROOT, "content", "videos.json"), encoding="utf-8"))["videos"]
+BY_ID = {v["id"]: v for v in VIDEOS}
+REG = {v["id"]: (v["title"], v.get("summary", ""), v.get("length", "")) for v in VIDEOS if not v["short"]}
+SHORT = {v["id"]: (v["title"], v.get("summary", ""), v.get("length", "")) for v in VIDEOS if v["short"]}
 START = [  # home "Start here", in order
  ("nbRw9xsCVmY", "A small, quiet computer at home doing jobs you'd otherwise rent from a company every month."),
  ("gpNwP8ROpwk", "Three ways to get a first home server for $0 to $70, and the only three specs that matter."),
@@ -54,13 +48,19 @@ PLACEHOLDER = "First videos on the way. Until then, the channel has everything s
 
 
 NAV = [("/videos/", "Videos"), ("/topics/", "Topics"), ("/about/", "About"), ("/links/", "Follow")]
-LATEST = ["rfV18WAyigo", "gpNwP8ROpwk", "nbRw9xsCVmY"]
-SHORTS_HOME = ["GsjmenB4mXc", "_8Q221w3Roc", "AL-qT3UPum0", "FmRiYB3d-IY"]
-SHORTS_ALL = SHORTS_HOME + ["XUuZyE2uRKU"]
+FULL = [v["id"] for v in VIDEOS if not v["short"]]      # regular videos, newest first
+SHORTS_ALL = [v["id"] for v in VIDEOS if v["short"]]    # Shorts, newest first
+LATEST = FULL[:3]
+SHORTS_HOME = SHORTS_ALL[:4]
 
-# check every title and summary we print from the data tables, too
-for _t, _s, _l in list(REG.values()) + list(SHORT.values()):
-    q(_t); q(_s)
+# Curated titles and summaries are kit copy and must match it word for word.
+# Titles and descriptions that come from YouTube (new videos) are exempt.
+def qt(i, s):
+    return q(s) if BY_ID[i].get("curated") else E(s)
+
+for v in VIDEOS:
+    if v.get("curated"):
+        q(v["title"]); q(v["summary"])
 
 # ---- icons (purely visual, inline SVG sprite)
 ICONS = {
@@ -89,7 +89,7 @@ def srcset(i):
     return (f'src="/assets/thumbs/{i}-640.webp" srcset="/assets/thumbs/{i}-640.webp 640w, /assets/thumbs/{i}.webp 960w"')
 
 def facade(i, sizes, eager=False):
-    t = E(REG[i][0])
+    t = E(BY_ID[i]["title"])
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return (f'<a class="facade" href="{watch(i)}" aria-label="Play: {t}" data-id="{i}" data-title="{t}">'
             f'<img {srcset(i)} sizes="{sizes}" width="640" height="360" alt="" {load} decoding="async">'
@@ -98,18 +98,20 @@ def facade(i, sizes, eager=False):
 def video_card(i, summary=False, feature=False):
     t, s, l = REG[i]
     sizes = "(min-width: 1000px) 700px, 92vw" if feature else "(min-width: 1000px) 400px, (min-width: 640px) 45vw, 92vw"
-    summ = f'<p>{q(s)}</p>' if summary else ""
+    summ = f'<p>{qt(i, s)}</p>' if summary and s else ""
+    chip = f'<span class="chip" aria-hidden="true">{l}</span>' if l else ""
     return (f'<li class="vcard{" feature" if feature else ""} reveal">{facade(i, sizes)}'
-            f'<div class="vbody"><span class="chip" aria-hidden="true">{l}</span>'
-            f'<h3><a href="{watch(i)}">{q(t)}</a></h3>{summ}</div></li>')
+            f'<div class="vbody">{chip}'
+            f'<h3><a href="/videos/{i}/">{qt(i, t)}</a></h3>{summ}</div></li>')
 
 def short_card(i, summary=False):
     t, s, l = SHORT[i]
-    summ = f'<p>{q(s)}</p>' if summary else ""
+    summ = f'<p>{qt(i, s)}</p>' if summary and s else ""
+    chip = f'<span class="chip" aria-hidden="true">{l}</span>' if l else ""
     return (f'<li class="scard reveal"><a class="phone" href="{shorts(i)}" aria-label="{E(t)}">'
             f'<img src="/assets/thumbs/{i}.webp" width="540" height="960" alt="" loading="lazy" decoding="async">'
-            f'<span class="play" aria-hidden="true">{icon("play")}</span><span class="chip" aria-hidden="true">{l}</span></a>'
-            f'<h3><a href="{shorts(i)}">{q(t)}</a></h3>{summ}</li>')
+            f'<span class="play" aria-hidden="true">{icon("play")}</span>{chip}</a>'
+            f'<h3><a href="/videos/{i}/">{qt(i, t)}</a></h3>{summ}</li>')
 
 def steps(items):
     out = []
@@ -222,7 +224,7 @@ home = f"""
 <div class="window">
 <div class="titlebar" aria-hidden="true"><i></i><i></i><i></i><span>{q("wannaknowtech.com")}</span></div>
 {facade(lead, "(min-width: 1000px) 620px, 92vw", eager=True)}
-<div class="window-foot"><span class="chip" aria-hidden="true">{REG[lead][2]}</span><a href="{watch(lead)}">{q(REG[lead][0])}</a></div>
+<div class="window-foot"><span class="chip" aria-hidden="true">{REG[lead][2]}</span><a href="/videos/{lead}/">{qt(lead, REG[lead][0])}</a></div>
 </div>
 <img class="badge" src="/assets/logo-96.png" width="88" height="88" alt="" aria-hidden="true">
 </div>
@@ -266,7 +268,7 @@ pages["index.html"] = page("/", q("Wanna Know Tech | Plain-English Home Lab & Te
 videos = hero(q("All the videos"), q("Full explainers and quick Shorts. New ones go up on YouTube first."),
     f'<p class="cta"><a class="btn primary" href="{YT}?sub_confirmation=1">{icon("youtube")}{q("Subscribe on YouTube")}</a></p>', path="/videos/") + f"""
 <section class="sec wrap" id="start-here">{sec_head("01", q("Start here"))}{steps(START)}</section>
-<section class="sec wrap">{sec_head("02", q("Full videos"))}<ul class="vgrid">{"".join(video_card(i, summary=True) for i in LATEST)}</ul></section>
+<section class="sec wrap">{sec_head("02", q("Full videos"))}<ul class="vgrid">{"".join(video_card(i, summary=True) for i in FULL)}</ul></section>
 <section class="sec wrap">{sec_head("03", q("Shorts"))}<ul class="sgrid five">{"".join(short_card(i, summary=True) for i in SHORTS_ALL)}</ul></section>
 <section class="sec wrap"><a class="bigcta glow reveal" href="{YT}">{icon("youtube", "ico big")}<span>{q("Watch everything on YouTube")}</span>{icon("arrow", "ico go")}</a></section>
 """
@@ -334,8 +336,9 @@ def topic_video(i, short, note):
         img = f'<img src="/assets/thumbs/{i}-640.webp" width="640" height="360" alt="" loading="lazy" decoding="async">'
         url, kind = watch(i), ""
     n = f' <span class="note">{q(note)}</span>' if note else ""
+    chip = f'<span class="chip" aria-hidden="true">{l}</span>' if l else ""
     return (f'<li class="tv{" is-short" if short else ""} glow"><a class="tv-thumb" href="{url}" tabindex="-1" aria-hidden="true">{img}<span class="play">{icon("play")}</span></a>'
-            f'<div><span class="chip" aria-hidden="true">{l}</span><h3><a href="{url}">{q(t)}</a>{kind}{n}</h3></div></li>')
+            f'<div>{chip}<h3><a href="/videos/{i}/">{qt(i, t)}</a>{kind}{n}</h3></div></li>')
 
 q("· Short")
 # Interactive explainers (self-contained pages under /explainers/, embedded per topic)
@@ -345,12 +348,15 @@ EXPLAINERS = {
 
 for slug, t in TOPIC_PAGES.items():
     prose = "".join(f"<p>{q(p)}</p>" for p in t["body"])
-    if t["vids"] is None:
+    # curated list first, then newer videos that the keyword map assigned to this topic
+    listed = [x[0] for x in t["vids"] or []]
+    vids = (t["vids"] or []) + [tvid(v["id"], v["short"]) for v in VIDEOS if slug in v.get("topics", []) and v["id"] not in listed]
+    if not vids:
         side = (f'<div class="empty glow reveal">{icon(slug, "ico huge")}<p class="placeholder">{q(PLACEHOLDER)}</p>'
                 f'<a class="btn primary" href="{YT}">{icon("youtube")}{q("See the channel")}</a></div>')
     else:
         side = (f'<div class="tvids reveal"><h2>{q("Videos on this topic:")}</h2><ul>' +
-                "".join(topic_video(*v) for v in t["vids"]) + "</ul></div>")
+                "".join(topic_video(*v) for v in vids) + "</ul></div>")
     nxt = ""
     if t["nxt"]:
         line, name, href = t["nxt"]
@@ -391,12 +397,46 @@ nf = f"""<section class="phero notfound"><div class="grid-bg" aria-hidden="true"
 <p class="cta"><a class="btn primary" href="/">{q("Back to home")}</a><a class="btn ghost" href="/videos/">{q("See all videos")} {icon("arrow")}</a></p></div></section>"""
 pages["404.html"] = page("/404.html", "Nothing here. | Wanna Know Tech", "That page wandered off. The videos didn't.", nf, noindex=True)
 
+# ---- One page per video: /videos/<id>/
+def desc_html(text):
+    paras = [p for p in re.split(r"\n\s*\n", text or "") if p.strip()]
+    return "".join("<p>" + "<br>".join(E(line) for line in p.strip().splitlines()) + "</p>" for p in paras)
+
+for v in VIDEOS:
+    i, short = v["id"], v["short"]
+    path = f"/videos/{i}/"
+    title = qt(i, v["title"])
+    yt = shorts(i) if short else watch(i)
+    day = datetime.fromisoformat(v["published"])
+    date = f"{day:%b} {day.day}, {day.year}"
+    if short:
+        player = (f'<div class="player short"><a class="phone facade" href="{yt}" aria-label="Play: {title}" data-id="{i}" data-title="{title}">'
+                  f'<img src="/assets/thumbs/{i}.webp" width="540" height="960" alt="" fetchpriority="high" decoding="async">'
+                  f'<span class="play" aria-hidden="true">{icon("play")}</span></a></div>')
+    else:
+        player = f'<div class="player">{facade(i, "(min-width: 1000px) 900px, 92vw", eager=True)}</div>'
+    # topics: curated placement on the topic pages, plus keyword-map topics for newer videos
+    topics = [slug for slug, t in TOPIC_PAGES.items() if i in [x[0] for x in t["vids"] or []]]
+    topics += [slug for slug in v.get("topics", []) if slug not in topics and slug in TOPIC_PAGES]
+    names = {slug: name for slug, name, _ in TOPICS}
+    topic_links = "".join(f'<a class="btn ghost" href="/topics/{slug}/">{q(names[slug])} {icon("arrow")}</a>' for slug in topics)
+    desc = v.get("description", "")
+    body = hero(title, f'<time datetime="{E(v["published"])}">{date}</time>', path=path) + f"""
+<section class="sec wrap watch">
+{player}
+<div class="prose reveal">{desc_html(desc)}</div>
+<p class="cta reveal"><a class="btn primary" href="{yt}">{icon("youtube")}{q("Watch on YouTube")}</a>{topic_links}<a class="btn ghost" href="/videos/">{q("See all videos")} {icon("arrow")}</a></p>
+</section>
+"""
+    meta = E(" ".join(desc.split())[:155]) or title
+    pages[f"videos/{i}/index.html"] = page(path, f"{title} | Wanna Know Tech", meta, body, current="/videos/")
+
 for rel, doc in pages.items():
     p = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8").write(doc)
 
-urls = ["/", "/videos/", "/topics/"] + [f"/topics/{s}/" for s in TOPIC_PAGES] + ["/about/", "/links/"]
+urls = ["/", "/videos/", "/topics/"] + [f"/videos/{v['id']}/" for v in VIDEOS] + [f"/topics/{s}/" for s in TOPIC_PAGES] + ["/about/", "/links/"]
 open(os.path.join(ROOT, "sitemap.xml"), "w").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
