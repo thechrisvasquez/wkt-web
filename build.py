@@ -201,9 +201,9 @@ def hero(h1, sub, buttons="", path=None, extra=""):
 pages = {}
 
 # ---- Home
-H1 = "Tech, explained plainly."
+H1 = "Tech explained. Plainly."
 q(H1)
-h1 = 'Tech, explained <span class="grad">plainly.</span><span class="cursor" aria-hidden="true"></span>'
+h1 = 'Tech explained. <span class="grad">Plainly.</span><span class="cursor" aria-hidden="true"></span>'
 lead = LATEST[0]
 ticker_items = "".join(f'<li><a href="/topics/{s}/" tabindex="-1">{q(t)}</a></li>' for s, t, _ in TOPICS)
 home = f"""
