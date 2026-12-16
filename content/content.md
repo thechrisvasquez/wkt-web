@@ -62,7 +62,7 @@ Shorts:
 **SEO title:** Wanna Know Tech | Plain-English Home Lab & Tech Explainers
 **Meta description:** Plain-English explainers on home labs, mini PCs, virtualization and backups. Short videos, no jargon, no server rack required.
 
-**Headline:** Tech, explained in plain English.
+**Headline:** Tech, explained plainly.
 
 **Subhead:** Home labs, mini PCs, virtualization, backups and more, one idea at a time. Short videos, no jargon, no server rack required.
 
