@@ -267,7 +267,7 @@ pages["index.html"] = page("/", q("Wanna Know Tech | Plain-English Home Lab & Te
 # ---- Videos
 videos = hero(q("All the videos"), q("Full explainers and quick Shorts. New ones go up on YouTube first."),
     f'<p class="cta"><a class="btn primary" href="{YT}?sub_confirmation=1">{icon("youtube")}{q("Subscribe on YouTube")}</a></p>', path="/videos/") + f"""
-<section class="sec wrap" id="start-here">{sec_head("01", q("Start here"))}{steps(START)}</section>
+<section class="sec wrap" id="start-here">{sec_head("01", q("Start here"), q("New to the channel? Watch these in order. They go from \"what even is a home lab\" to running your own stuff at home."))}{steps(START)}</section>
 <section class="sec wrap">{sec_head("02", q("Full videos"))}<ul class="vgrid">{"".join(video_card(i, summary=True) for i in FULL)}</ul></section>
 <section class="sec wrap">{sec_head("03", q("Shorts"))}<ul class="sgrid five">{"".join(short_card(i, summary=True) for i in SHORTS_ALL)}</ul></section>
 <section class="sec wrap"><a class="bigcta glow reveal" href="{YT}">{icon("youtube", "ico big")}<span>{q("Watch everything on YouTube")}</span>{icon("arrow", "ico go")}</a></section>
@@ -355,7 +355,7 @@ for slug, t in TOPIC_PAGES.items():
         side = (f'<div class="empty glow reveal">{icon(slug, "ico huge")}<p class="placeholder">{q(PLACEHOLDER)}</p>'
                 f'<a class="btn primary" href="{YT}">{icon("youtube")}{q("See the channel")}</a></div>')
     else:
-        side = (f'<div class="tvids reveal"><h2>{q("Videos on this topic:")}</h2><ul>' +
+        side = (f'<div class="tvids reveal"><h2>{q("Videos on this topic")}</h2><ul>' +
                 "".join(topic_video(*v) for v in vids) + "</ul></div>")
     nxt = ""
     if t["nxt"]:
@@ -395,7 +395,7 @@ nf = f"""<section class="phero notfound"><div class="grid-bg" aria-hidden="true"
 <p class="big404" aria-hidden="true">404</p>
 <h1>{q("Nothing here.")}</h1><p class="sub">{q("That page wandered off. The videos didn't.")}</p>
 <p class="cta"><a class="btn primary" href="/">{q("Back to home")}</a><a class="btn ghost" href="/videos/">{q("See all videos")} {icon("arrow")}</a></p></div></section>"""
-pages["404.html"] = page("/404.html", "Nothing here. | Wanna Know Tech", "That page wandered off. The videos didn't.", nf, noindex=True)
+pages["404.html"] = page("/404.html", q("Page not found | Wanna Know Tech"), q("That page wandered off. Head back to Wanna Know Tech for home lab, hardware and self-hosting videos."), nf, noindex=True)
 
 # ---- One page per video: /videos/<id>/
 def desc_html(text):

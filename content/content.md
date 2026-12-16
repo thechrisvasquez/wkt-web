@@ -400,3 +400,22 @@ Bottom line: © 2026 Wanna Know Tech
 **Body:** That page wandered off. The videos didn't.
 **Button:** Back to home → `/`
 **Link:** See all videos → `/videos/`
+
+## Copy additions (Dec 16, 2026, for preview-1 / Blueprint Terminal)
+
+### 404 page SEO
+- Title: `Page not found | Wanna Know Tech`
+- Meta description: `That page wandered off. Head back to Wanna Know Tech for home lab, hardware and self-hosting videos.`
+
+### /videos/ "Start here" intro
+New to the channel? Watch these in order. They go from "what even is a home lab" to running your own stuff at home.
+
+### Topic pages
+Keep "Videos on this topic" as a visible heading (drop the colon).
+
+### Blueprint Terminal labels (approved)
+- Video length tags on cards (e.g. 3:44): approved, as long as each one matches the real YouTube length. Read new videos' lengths from YouTube, never guess them.
+- Path labels like /topics/backups/: approved.
+- Step numbers 01–05: approved.
+- Decorative "404": approved.
+- >_ glyph: approved.
