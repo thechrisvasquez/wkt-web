@@ -18,6 +18,8 @@ python3 scripts/check.py && python3 -m http.server 8765 -d _site
 ## Pipeline
 `.github/workflows/pages.yml` runs on every push to `main` and on manual runs (workflow_dispatch). It builds and checks the site, uploads `_site/` with `actions/upload-pages-artifact`, and deploys it with `actions/deploy-pages`. Permissions are least-privilege (contents: read, pages: write, id-token: write), and a concurrency group keeps deploys in order.
 
+While the site is served at `<account>.github.io/<repo>/`, CI sets `BASE_PATH` so root links get the repo prefix. Remove that env line in the workflow once a custom domain is attached.
+
 `CNAME` (wannaknowtech.com) is in the repo but kept out of `_site/` by `INCLUDE_CNAME = False` in `scripts/check.py`. Note: GitHub says a CNAME file is ignored when a site publishes from a GitHub Actions workflow, so the custom domain is set in the repo's Pages settings instead (step 3 below).
 
 ## Go-live steps (later, only after the owner approves)

@@ -123,5 +123,17 @@ for d in DEPLOY:
 if INCLUDE_CNAME:
     shutil.copy2(os.path.join(ROOT, "CNAME"), SITE_DIR)
 open(os.path.join(SITE_DIR, ".nojekyll"), "w").close()
+# Serving from a subpath (e.g. a github.io project page): prefix root-relative links. Empty when on its own domain.
+BASE = os.environ.get("BASE_PATH", "").rstrip("/")
+if BASE:
+    for dp, _, fs in os.walk(SITE_DIR):
+        for fn in fs:
+            if not fn.endswith((".html", ".css")): continue
+            fp = os.path.join(dp, fn); t = open(fp, encoding="utf-8").read()
+            t = re.sub(r'((?:href|src|srcset)=")/(?!/)', rf"\1{BASE}/", t)
+            t = re.sub(r'(,\s*)/(?=assets/)', rf"\1{BASE}/", t)  # later srcset entries
+            t = re.sub(r"url\(/(?!/)", f"url({BASE}/", t)
+            open(fp, "w", encoding="utf-8").write(t)
+    print(f"== links prefixed with {BASE}/")
 print(f"== _site ready (CNAME {'included' if INCLUDE_CNAME else 'left out'})")
 print("PASS")

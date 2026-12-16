@@ -26,6 +26,9 @@ jobs:
           python-version: "3.12"
       - name: Build, link check, secret/PII scan, assemble _site
         run: python3 scripts/check.py
+        env:
+          # Site is served at <account>.github.io/<repo>/. Remove this line once a custom domain is attached.
+          BASE_PATH: /${{ github.event.repository.name }}
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
