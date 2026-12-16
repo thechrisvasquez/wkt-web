@@ -1,0 +1,6 @@
+preview/.tmp*
+__pycache__/
+*.log
+_site/
+research/
+preview/
