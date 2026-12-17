@@ -29,6 +29,9 @@ def shorts(i): return f"https://www.youtube.com/shorts/{i}"
 # Videos: content/videos.json, newest first. Curated videos keep their hand-written title, summary and length.
 VIDEOS = json.load(open(os.path.join(ROOT, "content", "videos.json"), encoding="utf-8"))["videos"]
 BY_ID = {v["id"]: v for v in VIDEOS}
+# Each video's page is /videos/<slug>/; the slug is stored in videos.json and never changes.
+# A video without a stored slug falls back to its YouTube id.
+def vslug(i): return BY_ID[i].get("slug") or i
 REG = {v["id"]: (v["title"], v.get("summary", ""), v.get("length", "")) for v in VIDEOS if not v["short"]}
 SHORT = {v["id"]: (v["title"], v.get("summary", ""), v.get("length", "")) for v in VIDEOS if v["short"]}
 START = [  # home "Start here", in order
@@ -102,7 +105,7 @@ def video_card(i, summary=False, feature=False):
     chip = f'<span class="chip" aria-hidden="true">{l}</span>' if l else ""
     return (f'<li class="vcard{" feature" if feature else ""} reveal">{facade(i, sizes)}'
             f'<div class="vbody">{chip}'
-            f'<h3><a href="/videos/{i}/">{qt(i, t)}</a></h3>{summ}</div></li>')
+            f'<h3><a href="/videos/{vslug(i)}/">{qt(i, t)}</a></h3>{summ}</div></li>')
 
 def short_card(i, summary=False):
     t, s, l = SHORT[i]
@@ -111,7 +114,7 @@ def short_card(i, summary=False):
     return (f'<li class="scard reveal"><a class="phone" href="{shorts(i)}" aria-label="{E(t)}">'
             f'<img src="/assets/thumbs/{i}.webp" width="540" height="960" alt="" loading="lazy" decoding="async">'
             f'<span class="play" aria-hidden="true">{icon("play")}</span>{chip}</a>'
-            f'<h3><a href="/videos/{i}/">{qt(i, t)}</a></h3>{summ}</li>')
+            f'<h3><a href="/videos/{vslug(i)}/">{qt(i, t)}</a></h3>{summ}</li>')
 
 def steps(items):
     out = []
@@ -224,7 +227,7 @@ home = f"""
 <div class="window">
 <div class="titlebar" aria-hidden="true"><i></i><i></i><i></i><span>{q("wannaknowtech.com")}</span></div>
 {facade(lead, "(min-width: 1000px) 620px, 92vw", eager=True)}
-<div class="window-foot">{f'<span class="chip" aria-hidden="true">{REG[lead][2]}</span>' if REG[lead][2] else ""}<a href="/videos/{lead}/">{qt(lead, REG[lead][0])}</a></div>
+<div class="window-foot">{f'<span class="chip" aria-hidden="true">{REG[lead][2]}</span>' if REG[lead][2] else ""}<a href="/videos/{vslug(lead)}/">{qt(lead, REG[lead][0])}</a></div>
 </div>
 <img class="badge" src="/assets/logo-96.png" width="88" height="88" alt="" aria-hidden="true">
 </div>
@@ -338,7 +341,7 @@ def topic_video(i, short, note):
     n = f' <span class="note">{q(note)}</span>' if note else ""
     chip = f'<span class="chip" aria-hidden="true">{l}</span>' if l else ""
     return (f'<li class="tv{" is-short" if short else ""} glow"><a class="tv-thumb" href="{url}" tabindex="-1" aria-hidden="true">{img}<span class="play">{icon("play")}</span></a>'
-            f'<div>{chip}<h3><a href="/videos/{i}/">{qt(i, t)}</a>{kind}{n}</h3></div></li>')
+            f'<div>{chip}<h3><a href="/videos/{vslug(i)}/">{qt(i, t)}</a>{kind}{n}</h3></div></li>')
 
 q("· Short")
 # Interactive explainers (self-contained pages under /explainers/, embedded per topic)
@@ -397,14 +400,15 @@ nf = f"""<section class="phero notfound"><div class="grid-bg" aria-hidden="true"
 <p class="cta"><a class="btn primary" href="/">{q("Back to home")}</a><a class="btn ghost" href="/videos/">{q("See all videos")} {icon("arrow")}</a></p></div></section>"""
 pages["404.html"] = page("/404.html", q("Page not found | Wanna Know Tech"), q("That page wandered off. Head back to Wanna Know Tech for home lab, hardware and self-hosting videos."), nf, noindex=True)
 
-# ---- One page per video: /videos/<id>/
+# ---- One page per video: /videos/<slug>/, plus a redirect from the old /videos/<id>/
 def desc_html(text):
     paras = [p for p in re.split(r"\n\s*\n", text or "") if p.strip()]
     return "".join("<p>" + "<br>".join(E(line) for line in p.strip().splitlines()) + "</p>" for p in paras)
 
 for v in VIDEOS:
     i, short = v["id"], v["short"]
-    path = f"/videos/{i}/"
+    s = vslug(i)
+    path = f"/videos/{s}/"
     title = qt(i, v["title"])
     yt = shorts(i) if short else watch(i)
     day = datetime.fromisoformat(v["published"])
@@ -429,14 +433,31 @@ for v in VIDEOS:
 </section>
 """
     meta = E(" ".join(desc.split())[:155]) or title
-    pages[f"videos/{i}/index.html"] = page(path, f"{title} | Wanna Know Tech", meta, body, current="/videos/")
+    pages[f"videos/{s}/index.html"] = page(path, f"{title} | Wanna Know Tech", meta, body, current="/videos/")
+    if s != i:  # old address: send visitors and search engines on to the permanent page
+        pages[f"videos/{i}/index.html"] = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} | Wanna Know Tech</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{SITE}{path}">
+<meta http-equiv="refresh" content="0; url={path}">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<main class="wrap"><p>This video has moved to <a href="{path}">{path}</a>.</p></main>
+</body>
+</html>
+"""
 
 for rel, doc in pages.items():
     p = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8").write(doc)
 
-urls = ["/", "/videos/", "/topics/"] + [f"/videos/{v['id']}/" for v in VIDEOS] + [f"/topics/{s}/" for s in TOPIC_PAGES] + ["/about/", "/links/"]
+urls = ["/", "/videos/", "/topics/"] + [f"/videos/{vslug(v['id'])}/" for v in VIDEOS] + [f"/topics/{s}/" for s in TOPIC_PAGES] + ["/about/", "/links/"]
 open(os.path.join(ROOT, "sitemap.xml"), "w").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")

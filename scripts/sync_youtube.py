@@ -6,6 +6,8 @@ assets/thumbs/ and topics from the keyword map in content/youtube.json.
 Writes content/new-videos.json only when there are new videos. Safe to run again: no change, no diff.
 Needs Pillow for thumbnails.  Run: python3 scripts/sync_youtube.py"""
 import io, json, os, re, sys, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from slugs import slugify
 import xml.etree.ElementTree as ET
 from urllib.parse import urlparse
 
@@ -128,6 +130,15 @@ def main():
         known[i] = v
         new.append(v)
 
+    # Page slugs: set once, for new videos and any older video without one. A stored slug never changes,
+    # so renaming a title on YouTube never breaks its page URL. Slugs also avoid every video id,
+    # because the old /videos/<id>/ addresses stay as redirects.
+    used = {v["slug"] for v in known.values() if v.get("slug")} | set(known)
+    for v in sorted(known.values(), key=lambda v: (v["published"], v["id"])):  # oldest first, so order is stable
+        if not v.get("slug"):
+            v["slug"] = slugify(v["title"], used)
+            used.add(v["slug"])
+
     for v in known.values():  # fill in lengths that were never stored; stored lengths stay as they are
         if not v.get("length"):
             length = fetch_length(v["id"])
@@ -142,7 +153,7 @@ def main():
     if new:
         new.sort(key=lambda v: v["published"], reverse=True)
         listing = [dict(id=v["id"], title=v["title"], published=v["published"], short=v["short"],
-                        topics=v["topics"], page=f"/videos/{v['id']}/",
+                        topics=v["topics"], page=f"/videos/{v['slug']}/",
                         youtube=("https://www.youtube.com/shorts/" if v["short"] else "https://www.youtube.com/watch?v=") + v["id"])
                    for v in new]
         open(NEW, "w", encoding="utf-8").write(json.dumps({"videos": listing}, indent=2, ensure_ascii=False) + "\n")

@@ -10,7 +10,8 @@
         "mini-pcs",
         "backups"
       ],
-      "length": "0:36"
+      "length": "0:36",
+      "slug": "mesh-vpns-are-good-for-more-than-one-home-server"
     },
     {
       "id": "m_bEkintUXI",
@@ -19,7 +20,8 @@
       "description": "Private addresses that don't change, encrypted tunnels, and a firewall that stays closed. That's how an overlay network works. Full video on this channel.\n#Networking #VPN",
       "short": true,
       "topics": [],
-      "length": "0:48"
+      "length": "0:48",
+      "slug": "how-an-overlay-network-works-in-3-steps"
     },
     {
       "id": "ERPYNxbgtqQ",
@@ -28,7 +30,8 @@
       "description": "Your Wi-Fi, cellular and the internet in between are the underlay. An overlay network is a private virtual network built on top of it, in software. Full video on this channel.\n#OverlayNetwork #Networking",
       "short": true,
       "topics": [],
-      "length": "0:32"
+      "length": "0:32",
+      "slug": "so-what-is-an-overlay-network"
     },
     {
       "id": "8R-C3Qd6D7s",
@@ -39,7 +42,8 @@
       "topics": [
         "mini-pcs"
       ],
-      "length": "0:21"
+      "length": "0:21",
+      "slug": "stop-leaving-a-side-door-open-on-your-router"
     },
     {
       "id": "MxY7LIM6R0U",
@@ -51,7 +55,8 @@
         "mini-pcs",
         "ai-robotics-space"
       ],
-      "length": "2:17"
+      "length": "2:17",
+      "slug": "what-is-an-overlay-network"
     },
     {
       "id": "GsjmenB4mXc",
@@ -61,7 +66,8 @@
       "short": true,
       "summary": "A VM is a standalone house with its own OS. A container is an apartment that shares the host.",
       "length": "0:38",
-      "curated": true
+      "curated": true,
+      "slug": "vms-vs-containers-in-38-seconds"
     },
     {
       "id": "_8Q221w3Roc",
@@ -71,7 +77,8 @@
       "short": true,
       "summary": "How a hypervisor splits CPU, RAM and storage between several separate computers.",
       "length": "0:42",
-      "curated": true
+      "curated": true,
+      "slug": "how-1-tiny-pc-acts-like-10-servers"
     },
     {
       "id": "AL-qT3UPum0",
@@ -81,7 +88,8 @@
       "short": true,
       "summary": "A snapshot is an instant undo button. A real backup lives somewhere else.",
       "length": "0:24",
-      "curated": true
+      "curated": true,
+      "slug": "snapshots-are-not-backups"
     },
     {
       "id": "FmRiYB3d-IY",
@@ -91,7 +99,8 @@
       "short": true,
       "summary": "A retired office mini PC makes a quiet, cheap first home server.",
       "length": "0:36",
-      "curated": true
+      "curated": true,
+      "slug": "the-70-mini-pc-that-runs-24-7"
     },
     {
       "id": "XUuZyE2uRKU",
@@ -101,7 +110,8 @@
       "short": true,
       "summary": "Photos, passwords, cloud storage: the monthly rent adds up. A home lab is one way out.",
       "length": "0:34",
-      "curated": true
+      "curated": true,
+      "slug": "tired-of-renting-every-app-monthly"
     },
     {
       "id": "rfV18WAyigo",
@@ -111,7 +121,8 @@
       "short": false,
       "summary": "What a hypervisor is, how virtual machines and Linux containers differ, and why a snapshot is not a backup.",
       "length": "3:44",
-      "curated": true
+      "curated": true,
+      "slug": "hypervisors-explained-turn-1-mini-pc-into-5-servers"
     },
     {
       "id": "gpNwP8ROpwk",
@@ -121,7 +132,8 @@
       "short": false,
       "summary": "An old laptop, a small single-board computer or a retired office mini PC: the pros, the cons and the specs that matter.",
       "length": "1:29",
-      "curated": true
+      "curated": true,
+      "slug": "best-cheap-hardware-for-a-home-server-under-70"
     },
     {
       "id": "nbRw9xsCVmY",
@@ -131,7 +143,8 @@
       "short": false,
       "summary": "How client-and-server apps work, what one small box can run at home, and a simple weekend plan to start safely.",
       "length": "1:57",
-      "curated": true
+      "curated": true,
+      "slug": "what-is-a-home-lab"
     }
   ]
 }
