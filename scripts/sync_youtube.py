@@ -63,6 +63,40 @@ def save_thumbnails(i, short):
     for name, size in sizes:
         img.resize(size, Image.LANCZOS).save(os.path.join(THUMBS, name), "WEBP", quality=82, method=6)
 
+def fmt_length(sec):
+    h, m, s = sec // 3600, sec % 3600 // 60, sec % 60
+    return f"{h}:{m:02d}:{s:02d}" if h else f"{m}:{s:02d}"
+
+def fetch_length(i):
+    """Video length as M:SS (H:MM:SS from an hour), or "" if YouTube does not give it.
+    Tries the watch page, then the public player endpoint (no API key) when the watch page is blocked."""
+    sec = 0
+    try:
+        page = get(f"https://www.youtube.com/watch?v={i}")[1].decode("utf-8", "replace")
+        m = re.search(r'"lengthSeconds":"(\d+)"', page)
+        if m:
+            sec = int(m.group(1))
+        else:
+            m = re.search(r'itemprop="duration" content="PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?"', page)
+            if m and any(m.groups()):
+                h, mi, s = (int(x or 0) for x in m.groups())
+                sec = h * 3600 + mi * 60 + s
+    except Exception:
+        pass
+    if not sec:
+        try:
+            body = json.dumps({"context": {"client": {"clientName": "WEB", "clientVersion": "2.20241201.00.00", "hl": "en"}},
+                               "videoId": i}).encode()
+            req = urllib.request.Request("https://www.youtube.com/youtubei/v1/player?prettyPrint=false", data=body,
+                                         headers={**UA, "Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                vd = json.load(r).get("videoDetails", {})
+            if vd.get("videoId") == i:
+                sec = int(vd.get("lengthSeconds") or 0)
+        except Exception:
+            pass
+    return fmt_length(sec) if sec > 0 else ""
+
 def main():
     cfg = json.load(open(CONFIG, encoding="utf-8"))
     data = json.load(open(DATA, encoding="utf-8")) if os.path.exists(DATA) else {"videos": []}
@@ -87,9 +121,18 @@ def main():
             continue
         v = dict(id=i, title=title, published=published, description=desc, short=short,
                  topics=topics_for(title + "\n" + re.sub(r"#\w+", "", desc), cfg["topics"]))  # hashtags dropped: most descriptions repeat the same ones
+        length = fetch_length(i)
+        if length:
+            v["length"] = length
         save_thumbnails(i, short)
         known[i] = v
         new.append(v)
+
+    for v in known.values():  # fill in lengths that were never stored; stored lengths stay as they are
+        if not v.get("length"):
+            length = fetch_length(v["id"])
+            if length:
+                v["length"] = length
 
     videos = sorted(known.values(), key=lambda v: (v["published"], v["id"]), reverse=True)
     out = json.dumps({"videos": videos}, indent=2, ensure_ascii=False) + "\n"

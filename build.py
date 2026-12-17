@@ -224,7 +224,7 @@ home = f"""
 <div class="window">
 <div class="titlebar" aria-hidden="true"><i></i><i></i><i></i><span>{q("wannaknowtech.com")}</span></div>
 {facade(lead, "(min-width: 1000px) 620px, 92vw", eager=True)}
-<div class="window-foot"><span class="chip" aria-hidden="true">{REG[lead][2]}</span><a href="/videos/{lead}/">{qt(lead, REG[lead][0])}</a></div>
+<div class="window-foot">{f'<span class="chip" aria-hidden="true">{REG[lead][2]}</span>' if REG[lead][2] else ""}<a href="/videos/{lead}/">{qt(lead, REG[lead][0])}</a></div>
 </div>
 <img class="badge" src="/assets/logo-96.png" width="88" height="88" alt="" aria-hidden="true">
 </div>
