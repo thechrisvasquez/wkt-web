@@ -167,6 +167,7 @@ a:hover>.play,a:focus-visible>.play{transform:scale(1.12);background:var(--amber
 .stile:hover{color:var(--text);border-color:var(--cyan);transform:translateY(-3px)}
 .stile .ico.big{color:var(--cyan)}
 .stile strong{font-size:1.15rem}
+.stile .go{top:calc(1.2rem + .39rem);bottom:auto}
 .stile .desc{color:var(--muted);font-size:.93rem;padding-right:1.8rem}
 
 /* inner page hero */
@@ -281,6 +282,11 @@ a:hover>.play,a:focus-visible>.play{transform:scale(1.12);background:var(--amber
   .badge{width:64px;height:64px;right:-6px;top:-24px}
   .window{transform:none}
   .tv{grid-template-columns:110px 1fr}
+}
+@media (max-width:359px){
+  .band .stiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .band .stile{padding-left:.75rem;padding-right:.75rem}
+  .band .stile .go{right:.75rem}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
