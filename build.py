@@ -373,15 +373,15 @@ for slug, t in TOPIC_PAGES.items():
 # ---- About
 about = hero(q("About Wanna Know Tech"), q("Curious first. Jargon optional."), path="/about/") + f"""<section class="sec wrap about-layout">
 <div class="prose reveal">
-<p class="lede">{q("Wanna Know Tech makes explainers about home labs and the tech around them. Each video takes one idea, like what a home lab is, what computer to start with, or what a hypervisor does, and explains it the way a friend who's done it before would.")}</p>
-<p>{q("No jargon for its own sake. No \"you need a server rack.\" Just the mental model, the honest trade-offs, and a sensible next step.")}</p>
-<p>{q("Topics include home labs and self-hosting, mini PCs, virtualization and backups, with maker projects, AI, robotics and space on the list too.")}</p>
+<p class="lede">{q("Wanna Know Tech breaks down the technology behind things that make you curious. Each video focuses on one idea, from home labs and networking to the engineering inside a rocket engine, explained plainly without the textbook tone.")}</p>
+<p>{q("No jargon for its own sake, and no gatekeeping. Just how it works, the real trade-offs, and why it's built that way.")}</p>
+<p>{q("From home labs and mini PCs to maker projects, AI, robotics, and space, if it's interesting tech, it's fair game.")}</p>
 <p class="cta"><a class="btn primary" href="{YT}">{icon("youtube")}{q("Watch on YouTube")}</a><a class="btn ghost" href="/links/">{q("Follow along")} {icon("arrow")}</a></p>
 </div>
 <div class="about-art reveal" aria-hidden="true"><div class="orbit"></div><img src="/assets/logo-512.png" width="320" height="320" alt="" loading="lazy"></div>
 </section>"""
 pages["about/index.html"] = page("/about/", q("About | Wanna Know Tech"),
-    q("Wanna Know Tech makes home lab and tech explainers. One idea per video, no jargon."), about, current="/about/")
+    q("Wanna Know Tech breaks down how interesting tech actually works. One idea per video, no jargon."), about, current="/about/")
 
 # ---- Links
 DESC = {"YouTube": "Full videos and Shorts", "X": "Quick tips and home lab talk", "Instagram": "Short clips and explainers", "TikTok": "Short clips and explainers"}

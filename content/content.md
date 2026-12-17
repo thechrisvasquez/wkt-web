@@ -326,18 +326,18 @@ No videos here yet. (Placeholder line: "First videos on the way. Until then, the
 ## 11. About (`/about/`)
 
 **SEO title:** About | Wanna Know Tech
-**Meta description:** Wanna Know Tech makes home lab and tech explainers. One idea per video, no jargon.
+**Meta description:** Wanna Know Tech breaks down how interesting tech actually works. One idea per video, no jargon.
 
 **Headline:** About Wanna Know Tech
 
 **Subhead:** Curious first. Jargon optional.
 
 **Body:**
-Wanna Know Tech makes explainers about home labs and the tech around them. Each video takes one idea, like what a home lab is, what computer to start with, or what a hypervisor does, and explains it the way a friend who's done it before would.
+Wanna Know Tech breaks down the technology behind things that make you curious. Each video focuses on one idea, from home labs and networking to the engineering inside a rocket engine, explained plainly without the textbook tone.
 
-No jargon for its own sake. No "you need a server rack." Just the mental model, the honest trade-offs, and a sensible next step.
+No jargon for its own sake, and no gatekeeping. Just how it works, the real trade-offs, and why it's built that way.
 
-Topics include home labs and self-hosting, mini PCs, virtualization and backups, with maker projects, AI, robotics and space on the list too.
+From home labs and mini PCs to maker projects, AI, robotics, and space, if it's interesting tech, it's fair game.
 
 **Button:** **Watch on YouTube** → https://www.youtube.com/@WannaKnowTech
 **Link:** Follow along → `/links/`
