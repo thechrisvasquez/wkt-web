@@ -2,12 +2,13 @@
 """Generate the Wanna Know Tech hub site from the content kit.
 Copy below is taken verbatim from content/content.md.
 Run: python3 build.py   (writes the .html files; no dependencies)"""
-import html, json, os, re
+import hashlib, html, json, os, re
 from datetime import datetime
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 KIT = os.path.join(ROOT, "content", "content.md")  # read-only copy of the content kit
 SITE = "https://wannaknowtech.com"
+CSS_V = hashlib.sha256(open(os.path.join(ROOT, "assets", "site.css"), "rb").read()).hexdigest()[:8]
 E = html.escape
 
 YT = "https://www.youtube.com/@WannaKnowTech"
@@ -171,7 +172,7 @@ def page(path, title, desc, body, current=None, noindex=False):
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={CSS_V}">
 <script>document.documentElement.classList.add("js")</script>
 <script src="/assets/site.js" defer></script>
 </head>
@@ -444,7 +445,7 @@ for v in VIDEOS:
 <meta name="robots" content="noindex">
 <link rel="canonical" href="{SITE}{path}">
 <meta http-equiv="refresh" content="0; url={path}">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={CSS_V}">
 </head>
 <body>
 <main class="wrap"><p>This video has moved to <a href="{path}">{path}</a>.</p></main>
