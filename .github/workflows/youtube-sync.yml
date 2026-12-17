@@ -32,8 +32,6 @@ jobs:
           python3 scripts/sync_youtube.py
       - name: Build and check the site
         run: python3 scripts/check.py
-        env:
-          BASE_PATH: /${{ github.event.repository.name }}
       - name: Commit new videos
         id: commit
         run: |
@@ -50,6 +48,8 @@ jobs:
           else
             echo "Update video details from YouTube" > /tmp/msg.txt
           fi
+          git config user.name "Wanna Know Tech"
+          git config user.email "noreply@wannaknowtech.com"
           git commit -F /tmp/msg.txt
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"

@@ -25,7 +25,7 @@ If anything changed, the workflow runs `scripts/check.py`, commits ("New video: 
 
 Email addresses and links that are not YouTube or wannaknowtech.com are removed from YouTube descriptions. The feed lists only the channel's latest 15 uploads, so the hourly schedule is what keeps nothing missed. Shorts are detected from the feed link (`/shorts/`).
 
-While the site is served at `<account>.github.io/<repo>/`, CI sets `BASE_PATH` so root links get the repo prefix. Remove that env line in the workflow once a custom domain is attached.
+The site is served at the root of `wannaknowtech.com`, so CI does not set `BASE_PATH` and links stay root-relative.
 
 `CNAME` (wannaknowtech.com) is in the repo but kept out of `_site/` by `INCLUDE_CNAME = False` in `scripts/check.py`. Note: GitHub says a CNAME file is ignored when a site publishes from a GitHub Actions workflow, so the custom domain is set in the repo's Pages settings instead (step 3 below).
 

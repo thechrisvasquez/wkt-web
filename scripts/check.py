@@ -106,7 +106,7 @@ for base, dirs, files in os.walk(ROOT):
         for label, rx in PATTERNS.items():
             for m in re.finditer(rx, text):
                 hit = m.group(0)
-                if label == "email" and hit in kit: continue  # allowed only if the kit has it
+                if label == "email" and (hit in kit or hit == "noreply@wannaknowtech.com"): continue  # kit emails, plus the site's own commit address
                 line = text.count("\n", 0, m.start()) + 1
                 fail(f"{label} in {os.path.relpath(p, ROOT)}:{line}: {hit[:12]}...")
 print(f"{scanned} text files scanned")
