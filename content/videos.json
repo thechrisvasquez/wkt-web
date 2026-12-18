@@ -1,6 +1,67 @@
 {
   "videos": [
     {
+      "id": "8qyeq78Xqsc",
+      "title": "VM or Container? Why Most Builders Use Both",
+      "published": "2026-12-18T17:52:35+00:00",
+      "description": "Containers for fast Linux services, VMs for Windows or strict isolation, and the combo most experienced home labbers settle on: app containers inside a Linux VM. Full video on this channel.\n#HomeLab #shorts",
+      "short": true,
+      "topics": [
+        "virtualization"
+      ],
+      "length": "0:40",
+      "slug": "vm-or-container"
+    },
+    {
+      "id": "JqYgRpUBxGc",
+      "title": "Not All Containers Work the Same Way",
+      "published": "2026-12-18T17:51:40+00:00",
+      "description": "System containers feel like a tiny Linux box you log into. Application containers package one app for one job. Full video on this channel.\n#Containers #shorts",
+      "short": true,
+      "topics": [
+        "virtualization"
+      ],
+      "length": "0:22",
+      "slug": "not-all-containers-work-the-same-way"
+    },
+    {
+      "id": "wuEcP5y0uMI",
+      "title": "5 VMs or 50 Containers on One Mini PC",
+      "published": "2026-12-18T17:50:58+00:00",
+      "description": "VMs boot a full OS and seal everything behind virtual hardware. Containers start in under a second and sip RAM, but share the host kernel. Full video on this channel.\n#Linux #shorts",
+      "short": true,
+      "topics": [
+        "mini-pcs",
+        "virtualization"
+      ],
+      "length": "0:49",
+      "slug": "5-vms-or-50-containers-on-one-mini-pc"
+    },
+    {
+      "id": "Vb5G8GBczl4",
+      "title": "VMs vs. Containers Under the Hood",
+      "published": "2026-12-18T17:50:18+00:00",
+      "description": "A virtual machine emulates an entire computer with its own OS and kernel. A container borrows the host kernel and only packages the app. Full video on this channel.\n#Virtualization #shorts",
+      "short": true,
+      "topics": [
+        "virtualization"
+      ],
+      "length": "0:46",
+      "slug": "vms-vs-containers-under-the-hood"
+    },
+    {
+      "id": "i0TLxBXQkxo",
+      "title": "VMs vs. Containers Explained Plainly: Which One Should You Click?",
+      "published": "2026-12-18T17:48:56+00:00",
+      "description": "You open your hypervisor dashboard, click Create, and hit the first real fork in the road: virtual machine or container.\n\nThe house vs. apartment analogy gets you started, but once you're actually building something, it helps to see what's different under the hood. In this video: how VMs and containers differ at the kernel level, why containers start in under a second while VMs hold gigabytes idle, how isolation and OS support compare, the difference between system containers and application containers, and the combo most experienced home labbers settle on.\n\nMore at https://wannaknowtech.com\n\nThe narration in this video uses an AI-generated voice.\n\n0:00 VMs vs. Containers\n0:17 Under the hood\n0:46 Speed & overhead\n1:09 Isolation & OSes\n1:35 Two kinds of containers\n1:58 Which one to pick\n2:21 Quick recap\n\nTech explained. Plainly.\n\n#Virtualization #Containers",
+      "short": false,
+      "topics": [
+        "virtualization"
+      ],
+      "length": "2:38",
+      "slug": "vms-vs-containers-explained-plainly"
+    },
+    {
       "id": "5f4fk2PZCI4",
       "title": "Mesh VPNs Are Good for More Than One Home Server",
       "published": "2026-12-17T18:51:51+00:00",
