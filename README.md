@@ -18,6 +18,7 @@ python3 -m http.server 8765 -d _site
 
 ## Maintenance notes
 - **Copy source:** `build.py` checks that all curated site copy matches `content/content.md` verbatim.
+- **Brand copy:** `content/brand.json` holds the site name, tagline ("Tech explained. Plainly."), footer line, homepage title and description, and the one-line mission. `build.py` reads the footer, site name and homepage title/description from it, and `scripts/check.py` fails if any page, `content/content.md`, or this README drifts from it, so one change there updates every page. Its banned-phrase lists also block old home-lab-first brand lines and the banned wording listed in that file.
 - **Deployment (`.github/workflows/pages.yml`):** Builds, checks, and deploys `_site/` to GitHub Pages on every push to `main` (and on manual runs).
 - **YouTube sync (`.github/workflows/youtube-sync.yml`):** Runs hourly at minute 17, commits synced updates, and triggers the Pages deploy workflow.
 - **Custom domain:** Served at the root of `wannaknowtech.com` via GitHub Pages **Settings > Pages > Custom domain** with HTTPS enforced. (The `CNAME` file is kept in the repo for reference; `INCLUDE_CNAME = False` leaves it out of `_site/` because GitHub Actions Pages deploys ignore it.)

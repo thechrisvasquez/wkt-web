@@ -59,12 +59,12 @@ Shorts:
 
 ## 2. Home (`/`)
 
-**SEO title:** Wanna Know Tech | Home Lab & Tech Explainers
-**Meta description:** Explainers on home labs, mini PCs, virtualization and backups. Short videos, no jargon, no server rack required.
+**SEO title:** Wanna Know Tech | Tech Explained. Plainly.
+**Meta description:** Short explainers on how interesting tech actually works, from home labs and mini PCs to maker projects, AI, robotics and space. No jargon.
 
 **Headline:** Tech explained. Plainly.
 
-**Subhead:** Home labs, mini PCs, virtualization, backups and more, one idea at a time. Short videos, no jargon, no server rack required.
+**Subhead:** The technology behind things that make you curious, one idea at a time. Short videos, no jargon.
 
 **Buttons:**
 - Primary: **Watch on YouTube** → https://www.youtube.com/@WannaKnowTech
@@ -128,7 +128,7 @@ Cards (title, one line, link):
 ## 3. Videos (`/videos/`)
 
 **SEO title:** Videos | Wanna Know Tech
-**Meta description:** Every Wanna Know Tech video and Short in one place: home labs, mini PCs, hypervisors, VMs vs containers and backups.
+**Meta description:** Every Wanna Know Tech video and Short in one place: how interesting tech works, from home labs and mini PCs to maker projects, AI, robotics and space.
 
 **Headline:** All the videos
 
@@ -189,7 +189,7 @@ Cards, newest first. Each card: title, one-line summary, length, link.
 ## 4. Topics index (`/topics/`)
 
 **SEO title:** Topics | Wanna Know Tech
-**Meta description:** Browse Wanna Know Tech by topic: home labs and self-hosting, mini PCs, virtualization, backups, maker projects, AI, robotics and space.
+**Meta description:** Browse Wanna Know Tech by topic, from home labs and mini PCs to maker projects, AI, robotics and space.
 
 **Headline:** Pick a topic
 
@@ -355,7 +355,7 @@ From home labs and mini PCs to maker projects, AI, robotics, and space, if it's 
 
 Link buttons, in this order:
 1. **YouTube**: Full videos and Shorts → https://www.youtube.com/@WannaKnowTech
-2. **X**: Quick tips and home lab talk → https://x.com/WannaKnowTech
+2. **X**: Quick tips and tech talk → https://x.com/WannaKnowTech
 3. **Instagram**: Short clips and explainers → https://www.instagram.com/wannaknow.tech/
 4. **TikTok**: Short clips and explainers → https://www.tiktok.com/@wannaknowtech
 
@@ -387,7 +387,7 @@ Draft copy, only if a contact form is approved:
 ## 14. Footer (every page)
 
 Left: logo (small) + **Wanna Know Tech**
-Line: Home lab & tech explainers.
+Line: Tech explained. Plainly.
 Links: Videos (`/videos/`) · Topics (`/topics/`) · About (`/about/`) · Links (`/links/`)
 Social icons: YouTube · X · Instagram · TikTok (targets above)
 Bottom line: © 2026 Wanna Know Tech
@@ -405,7 +405,7 @@ Bottom line: © 2026 Wanna Know Tech
 
 ### 404 page SEO
 - Title: `Page not found | Wanna Know Tech`
-- Meta description: `That page wandered off. Head back to Wanna Know Tech for home lab, hardware and self-hosting videos.`
+- Meta description: `That page wandered off. Head back to Wanna Know Tech for short, jargon-free tech explainers.`
 
 ### /videos/ "Start here" intro
 New to the channel? Watch these in order. They go from "what even is a home lab" to running your own stuff at home.

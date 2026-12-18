@@ -18,6 +18,8 @@ SOCIAL = [("YouTube", YT), ("X", "https://x.com/WannaKnowTech"),
           ("TikTok", "https://www.tiktok.com/@wannaknowtech")]
 
 kit = open(KIT, encoding="utf-8").read()
+# Shared brand copy lives in content/brand.json; scripts/check.py keeps the built pages in step with it.
+BRAND = json.load(open(os.path.join(ROOT, "content", "brand.json"), encoding="utf-8"))
 
 # ---- verify every quoted string exists verbatim in content.md (fails the build if copy drifts)
 def q(s):
@@ -167,7 +169,7 @@ def page(path, title, desc, body, current=None, noindex=False):
 <meta name="description" content="{desc}">{robots}
 <link rel="canonical" href="{canon}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Wanna Know Tech">
+<meta property="og:site_name" content="{q(BRAND["name"])}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{canon}">
@@ -196,7 +198,7 @@ def page(path, title, desc, body, current=None, noindex=False):
 </main>
 <footer class="site-foot">
 <div class="wrap foot-grid">
-<div class="foot-brand"><img src="/assets/logo-96.png?v={LOGO_V}" width="44" height="44" alt="" loading="lazy"><div><strong>Wanna Know Tech</strong><p>{q("Home lab & tech explainers.")}</p></div></div>
+<div class="foot-brand"><img src="/assets/logo-96.png?v={LOGO_V}" width="44" height="44" alt="" loading="lazy"><div><strong>{q(BRAND["name"])}</strong><p>{q(BRAND["footer_tagline"])}</p></div></div>
 <nav aria-label="Footer"><ul class="foot-links">{foot_links}</ul><ul class="foot-social">{foot_social}</ul></nav>
 </div>
 <div class="wrap"><p class="wordmark" aria-hidden="true">Wanna Know Tech</p><p class="copy">{q("© 2026 Wanna Know Tech")}</p></div>
@@ -229,7 +231,7 @@ home = f"""
 <div class="hero-copy">
 <span class="prompt" aria-hidden="true">&gt;_</span>
 <h1>{h1}</h1>
-<p class="sub">{q("Home labs, mini PCs, virtualization, backups and more, one idea at a time. Short videos, no jargon, no server rack required.")}</p>
+<p class="sub">{q("The technology behind things that make you curious, one idea at a time. Short videos, no jargon.")}</p>
 <p class="cta"><a class="btn primary" href="{YT}">{icon("youtube")}{q("Watch on YouTube")}</a><a class="btn ghost" href="/videos/#start-here">{q("Start here")} {icon("arrow")}</a></p>
 </div>
 <div class="hero-visual">
@@ -273,8 +275,8 @@ home = f"""
 </div>
 </section>
 """
-pages["index.html"] = page("/", q("Wanna Know Tech | Home Lab & Tech Explainers"),
-    q("Explainers on home labs, mini PCs, virtualization and backups. Short videos, no jargon, no server rack required."), home, current="/")
+pages["index.html"] = page("/", q(BRAND["home_title"]),
+    q(BRAND["home_description"]), home, current="/")
 
 # ---- Videos
 videos = hero(q("All the videos"), q("Full explainers and quick Shorts. New ones go up on YouTube first."),
@@ -285,11 +287,11 @@ videos = hero(q("All the videos"), q("Full explainers and quick Shorts. New ones
 <section class="sec wrap"><a class="bigcta glow reveal" href="{YT}">{icon("youtube", "ico big")}<span>{q("Watch everything on YouTube")}</span>{icon("arrow", "ico go")}</a></section>
 """
 pages["videos/index.html"] = page("/videos/", q("Videos | Wanna Know Tech"),
-    q("Every Wanna Know Tech video and Short in one place: home labs, mini PCs, hypervisors, VMs vs containers and backups."), videos, current="/videos/")
+    q("Every Wanna Know Tech video and Short in one place: how interesting tech works, from home labs and mini PCs to maker projects, AI, robotics and space."), videos, current="/videos/")
 
 # ---- Topics index
 pages["topics/index.html"] = page("/topics/", q("Topics | Wanna Know Tech"),
-    q("Browse Wanna Know Tech by topic: home labs and self-hosting, mini PCs, virtualization, backups, maker projects, AI, robotics and space."),
+    q("Browse Wanna Know Tech by topic, from home labs and mini PCs to maker projects, AI, robotics and space."),
     hero(q("Pick a topic"), q("Each page collects the videos on one subject, so you can go deep without digging."), path="/topics/") +
     f'<section class="sec wrap">{topic_cards()}</section>', current="/topics/")
 
@@ -393,7 +395,7 @@ pages["about/index.html"] = page("/about/", q("About | Wanna Know Tech"),
     q("Wanna Know Tech breaks down how interesting tech actually works. One idea per video, no jargon."), about, current="/about/")
 
 # ---- Links
-DESC = {"YouTube": "Full videos and Shorts", "X": "Quick tips and home lab talk", "Instagram": "Short clips and explainers", "TikTok": "Short clips and explainers"}
+DESC = {"YouTube": "Full videos and Shorts", "X": "Quick tips and tech talk", "Instagram": "Short clips and explainers", "TikTok": "Short clips and explainers"}
 links = f"""<section class="phero links-hero"><div class="grid-bg" aria-hidden="true"></div><div class="wrap">
 <div class="logo-glow"><img src="/assets/logo-512.png?v={LOGO_V}" width="200" height="200" alt="Wanna Know Tech logo" fetchpriority="high"></div>
 <h1>{q("Wanna Know Tech, everywhere")}</h1><p class="sub">{q("Full videos on YouTube. Short clips and quick tips on the socials.")}</p>
@@ -407,7 +409,7 @@ nf = f"""<section class="phero notfound"><div class="grid-bg" aria-hidden="true"
 <p class="big404" aria-hidden="true">404</p>
 <h1>{q("Nothing here.")}</h1><p class="sub">{q("That page wandered off. The videos didn't.")}</p>
 <p class="cta"><a class="btn primary" href="/">{q("Back to home")}</a><a class="btn ghost" href="/videos/">{q("See all videos")} {icon("arrow")}</a></p></div></section>"""
-pages["404.html"] = page("/404.html", q("Page not found | Wanna Know Tech"), q("That page wandered off. Head back to Wanna Know Tech for home lab, hardware and self-hosting videos."), nf, noindex=True)
+pages["404.html"] = page("/404.html", q("Page not found | Wanna Know Tech"), q("That page wandered off. Head back to Wanna Know Tech for short, jargon-free tech explainers."), nf, noindex=True)
 
 # ---- One page per video: /videos/<slug>/, plus a redirect from the old /videos/<id>/
 def desc_html(text):
@@ -449,7 +451,7 @@ for v in VIDEOS:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} | Wanna Know Tech</title>
+<title>{title} | {q(BRAND["name"])}</title>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="{SITE}{path}">
 <meta http-equiv="refresh" content="0; url={path}">

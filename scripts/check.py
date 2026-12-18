@@ -78,6 +78,59 @@ for f in html_pages:
             fail(f"missing anchor {link} in {os.path.relpath(f, ROOT)}")
 print(f"{len(html_pages)} pages, {refs} internal references")
 
+# 2b. brand consistency: content/brand.json is the one source for site-wide brand copy
+print("== brand")
+import html as _html, json
+brand = json.load(open(os.path.join(ROOT, "content", "brand.json"), encoding="utf-8"))
+for key in ("name", "tagline", "footer_tagline", "home_title", "home_description", "mission_summary"):
+    if not isinstance(brand.get(key), str) or not brand[key].strip():
+        fail(f"content/brand.json: missing {key}")
+readme = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
+# each brand field must sit on its own labeled line in the kit, not just appear anywhere in it
+KIT_LINES = {"home_title": "**SEO title:** {}", "home_description": "**Meta description:** {}",
+             "tagline": "**Headline:** {}", "footer_tagline": "Line: {}", "name": "Left: logo (small) + **{}**"}
+kit_text = open(KIT, encoding="utf-8").read()
+for key in ("name", "tagline", "footer_tagline", "home_title", "home_description", "mission_summary"):
+    if brand.get(key) and brand[key] not in kit_text:
+        fail(f"content/content.md does not contain brand {key}: {brand[key]!r}")
+for key, fmt in KIT_LINES.items():
+    if brand.get(key) and fmt.format(brand[key]) not in kit_text.splitlines():
+        fail(f"content/content.md line for {key} does not match content/brand.json: expected {fmt.format(brand[key])!r}")
+if brand.get("mission_summary") and brand["mission_summary"] not in kit_text:
+    fail("content/content.md does not contain brand mission_summary")
+for key in ("name", "tagline"):
+    if brand.get(key) and brand[key] not in readme:
+        fail(f"README.md does not contain brand {key}: {brand[key]!r}")
+esc = lambda v: _html.escape(v, quote=True)
+foot_pages = 0
+for f in html_pages:
+    src = open(f, encoding="utf-8").read()
+    rel = os.path.relpath(f, ROOT)
+    low = _html.unescape(src).lower()
+    if 'class="foot-brand"' in src:
+        foot_pages += 1
+        want = f'<strong>{esc(brand["name"])}</strong><p>{esc(brand["footer_tagline"])}</p>'
+        if want not in src:
+            fail(f"{rel}: footer does not use name/footer_tagline from content/brand.json")
+    if 'property="og:site_name"' in src and f'<meta property="og:site_name" content="{esc(brand["name"])}">' not in src:
+        fail(f"{rel}: og:site_name does not match brand name")
+    for phrase in brand.get("banned_sitewide_phrases", []):
+        if phrase.lower() in low:
+            fail(f"{rel}: banned phrase {phrase!r}")
+    for phrase in brand.get("banned_brand_phrases", []):
+        if phrase.lower() in low:
+            fail(f"{rel}: old site-wide brand phrase {phrase!r}")
+home = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+if f'<title>{esc(brand["home_title"])}</title>' not in home:
+    fail("index.html: <title> does not match brand home_title")
+if f'<meta name="description" content="{esc(brand["home_description"])}">' not in home:
+    fail("index.html: meta description does not match brand home_description")
+for phrase in brand.get("banned_sitewide_phrases", []) + brand.get("banned_brand_phrases", []):
+    for name, text in (("README.md", readme), ("content/content.md", kit_text)):
+        if phrase.lower() in text.lower():
+            fail(f"{name}: banned phrase {phrase!r}")
+print(f"{foot_pages} pages checked against content/brand.json")
+
 # 3. secret / PII scan
 print("== secret/PII scan")
 kit = open(KIT, encoding="utf-8").read()

@@ -1,0 +1,15 @@
+{
+  "name": "Wanna Know Tech",
+  "tagline": "Tech explained. Plainly.",
+  "footer_tagline": "Tech explained. Plainly.",
+  "home_title": "Wanna Know Tech | Tech Explained. Plainly.",
+  "home_description": "Short explainers on how interesting tech actually works, from home labs and mini PCs to maker projects, AI, robotics and space. No jargon.",
+  "mission_summary": "Wanna Know Tech breaks down the technology behind things that make you curious.",
+  "banned_sitewide_phrases": ["plain english", "plain-english"],
+  "banned_brand_phrases": [
+    "home lab & tech explainers",
+    "home lab and tech explainers",
+    "home lab, hardware and self-hosting",
+    "home lab talk"
+  ]
+}
