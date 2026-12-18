@@ -229,7 +229,6 @@ home = f"""
 </svg>
 <div class="wrap hero-grid">
 <div class="hero-copy">
-<span class="prompt" aria-hidden="true">&gt;_</span>
 <h1>{h1}</h1>
 <p class="sub">{q("The technology behind things that make you curious, one idea at a time. Short videos, no jargon.")}</p>
 <p class="cta"><a class="btn primary" href="{YT}">{icon("youtube")}{q("Watch on YouTube")}</a><a class="btn ghost" href="/videos/#start-here">{q("Start here")} {icon("arrow")}</a></p>
