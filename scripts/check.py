@@ -131,6 +131,21 @@ for phrase in brand.get("banned_sitewide_phrases", []) + brand.get("banned_brand
             fail(f"{name}: banned phrase {phrase!r}")
 print(f"{foot_pages} pages checked against content/brand.json")
 
+# 2c. video descriptions on the site must not repeat the "More at wannaknowtech.com" self-link
+print("== video descriptions")
+import glob
+checked = 0
+for f in sorted(glob.glob(os.path.join(ROOT, "videos", "*", "index.html"))):
+    src = open(f, encoding="utf-8").read()
+    m = re.search(r'<div class="prose[^"]*">(.*?)</div>', src, flags=re.S)
+    if not m: continue
+    checked += 1
+    text = _html.unescape(re.sub(r"<br>", "\n", m.group(1)))
+    if re.search(r"(?i)more at\s*:?\s*(?:https?://)?(?:www\.)?wannaknowtech\.com", text) or \
+       re.search(r"(?im)^\s*(?:https?://)?(?:www\.)?wannaknowtech\.com/?\s*$", text):
+        fail(f"{os.path.relpath(f, ROOT)}: description still has the self-link to wannaknowtech.com")
+print(f"{checked} video descriptions checked")
+
 # 3. secret / PII scan
 print("== secret/PII scan")
 kit = open(KIT, encoding="utf-8").read()

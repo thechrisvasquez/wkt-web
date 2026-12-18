@@ -411,6 +411,16 @@ nf = f"""<section class="phero notfound"><div class="grid-bg" aria-hidden="true"
 pages["404.html"] = page("/404.html", q("Page not found | Wanna Know Tech"), q("That page wandered off. Head back to Wanna Know Tech for short, jargon-free tech explainers."), nf, noindex=True)
 
 # ---- One page per video: /videos/<slug>/, plus a redirect from the old /videos/<id>/
+# "More at https://wannaknowtech.com" sends viewers on other platforms to this site, so it is
+# dropped when a description is shown here. Stored descriptions (and YouTube) stay unchanged.
+SITE_LINK = r"(?:https?://)?(?:www\.)?wannaknowtech\.com/?"
+SELF_LINK = re.compile(r"(?im)^[ \t]*(?:(?:more|visit|find out more|learn more)(?:[ \t]+(?:at|us at|on))?[ \t]*:?[ \t]*(?:\n[ \t]*)?)?"
+                       + SITE_LINK + r"[ \t]*[.!]?[ \t]*$")
+
+def strip_self_links(text):
+    text = SELF_LINK.sub("", text or "")
+    return re.sub(r"\n[ \t]*(?:\n[ \t]*)+", "\n\n", text).strip()
+
 def desc_html(text):
     paras = [p for p in re.split(r"\n\s*\n", text or "") if p.strip()]
     return "".join("<p>" + "<br>".join(E(line) for line in p.strip().splitlines()) + "</p>" for p in paras)
@@ -434,7 +444,7 @@ for v in VIDEOS:
     topics += [slug for slug in v.get("topics", []) if slug not in topics and slug in TOPIC_PAGES]
     names = {slug: name for slug, name, _ in TOPICS}
     topic_links = "".join(f'<a class="btn ghost" href="/topics/{slug}/">{q(names[slug])} {icon("arrow")}</a>' for slug in topics)
-    desc = v.get("description", "")
+    desc = strip_self_links(v.get("description", ""))
     body = hero(title, f'<time datetime="{E(v["published"])}">{date}</time>', path=path) + f"""
 <section class="sec wrap watch">
 {player}
