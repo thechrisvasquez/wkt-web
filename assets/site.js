@@ -1,14 +1,44 @@
-// Click-to-load YouTube (privacy-enhanced), scroll reveal, card glow. No dependencies.
-document.addEventListener("click", (e) => {
-  const a = e.target.closest("a.facade");
-  if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
-  e.preventDefault();
+// Click-to-load YouTube (privacy-enhanced), chapter seek, scroll reveal, card glow. No dependencies.
+const YT_ID = /^[A-Za-z0-9_-]{11}$/;
+
+function embed(a, start) {
+  const id = a.dataset.id || "";
+  if (!YT_ID.test(id)) return null;  // invalid id: leave the plain YouTube link alone
   const f = document.createElement("iframe");
-  f.src = "https://www.youtube-nocookie.com/embed/" + a.dataset.id + "?autoplay=1";
-  f.title = a.dataset.title;
+  f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1" + (start ? "&start=" + start : "");
+  f.title = a.dataset.title || "";
   f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-  f.allowFullscreen = true;
+  f.referrerPolicy = "strict-origin-when-cross-origin";
   a.replaceWith(f);
+  return f;
+}
+
+document.addEventListener("click", (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+  const chapter = e.target.closest("a.chapter");
+  if (chapter) {
+    const player = document.querySelector(".watch .player");
+    const sec = parseInt(chapter.dataset.seconds, 10);
+    if (!player || !(sec >= 0)) return;
+    const facade = player.querySelector("a.facade");
+    let f = player.querySelector("iframe");
+    if (facade) {
+      f = embed(facade, sec);
+    } else if (f) {
+      const m = /\/embed\/([A-Za-z0-9_-]{11})/.exec(f.getAttribute("src") || "");
+      if (m) f.src = "https://www.youtube-nocookie.com/embed/" + m[1] + "?autoplay=1&start=" + sec;
+    }
+    if (!f) return;
+    e.preventDefault();
+    f.focus();
+    player.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    return;
+  }
+  const a = e.target.closest("a.facade");
+  if (!a) return;
+  const f = embed(a, 0);
+  if (!f) return;
+  e.preventDefault();
   f.focus();
 });
 

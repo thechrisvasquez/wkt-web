@@ -305,3 +305,16 @@ a:hover>.play,a:focus-visible>.play{transform:scale(1.12);background:var(--amber
 .watch .player.short .facade{aspect-ratio:9/16}
 .watch .player.short iframe{aspect-ratio:9/16;border-radius:24px}
 .watch .prose{margin-top:2rem}
+
+/* Watch page description: chapters, tags, voice note */
+.chapters{list-style:none;margin:0 0 1.25rem;padding:0;display:grid;gap:.35rem}
+.chapters a.chapter{display:inline-flex;gap:.75rem;align-items:baseline;text-decoration:none;color:var(--text)}
+.chapters a.chapter:hover span:last-child{text-decoration:underline}
+.chapters .t{font-family:"JetBrains Mono",monospace;color:var(--cyan);min-width:3.2em}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.25rem;padding:0;list-style:none}
+.tags li{font-family:"JetBrains Mono",monospace;font-size:.85rem;color:var(--muted);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:.15rem .7rem}
+.voice-note{color:var(--dim);font-size:.92rem}
+
+/* "Coming soon" badge on topics with no videos yet */
+.soon{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:var(--amber);border:1px solid currentColor;border-radius:999px;padding:.1rem .6rem;margin-left:.5rem;vertical-align:middle}
+.tcard .soon{margin:.35rem 0 0}

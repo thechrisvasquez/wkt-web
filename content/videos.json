@@ -113,7 +113,7 @@
       "description": "Want to grab a file from your home computer while you're at a coffee shop? The old way meant poking a hole in your router firewall, which is a lot like leaving a side door unlocked for the whole internet to try.\n\nAn overlay network fixes that without exposing anything. In this video: the coffee shop problem, what an overlay network is (a private virtual network built on top of the regular internet, purely in software), how it works in three steps (permanent private addresses, encrypted peer-to-peer tunnels, and a firewall that stays closed), where it's useful beyond one home server, and a quick recap.\n\nThis is an overview to build a mental model, not a click-by-click setup walkthrough.\n\nThe narration in this video uses an AI-generated voice.\n\n0:00 The coffee shop problem\n0:23 Underlay vs. overlay\n0:53 How it works in 3 steps\n1:41 Where you use it\n2:01 Quick recap\n\nTech explained. Plainly.\n\n#Networking #OverlayNetwork",
       "short": false,
       "topics": [
-        "mini-pcs"
+        "home-labs"
       ],
       "length": "2:17",
       "slug": "what-is-an-overlay-network"

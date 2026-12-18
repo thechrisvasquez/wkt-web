@@ -9,9 +9,15 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 KIT = os.path.join(ROOT, "content", "content.md")  # read-only copy of the content kit
 SITE = "https://wannaknowtech.com"
 CSS_V = hashlib.sha256(open(os.path.join(ROOT, "assets", "site.css"), "rb").read()).hexdigest()[:8]
+JS_V = hashlib.sha256(open(os.path.join(ROOT, "assets", "site.js"), "rb").read()).hexdigest()[:8]
 LOGO_V = hashlib.sha256(open(os.path.join(ROOT, "assets", "logo-512.png"), "rb").read()).hexdigest()[:8]
 E = html.escape
 
+# GitHub Pages cannot send security headers, so the policy ships as a <meta> tag.
+# frame-src also allows 'self' for the same-origin interactive explainer on /topics/home-labs/.
+CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; "
+       "frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com; font-src 'self'; connect-src 'self'; "
+       "base-uri 'self'; form-action 'self'; upgrade-insecure-requests")
 YT = "https://www.youtube.com/@WannaKnowTech"
 SOCIAL = [("YouTube", YT), ("X", "https://x.com/WannaKnowTech"),
           ("Instagram", "https://www.instagram.com/wannaknow.tech/"),
@@ -128,14 +134,17 @@ def steps(items):
     out = []
     for n, (i, d) in enumerate(items, 1):
         out.append(f'<li class="step reveal"><span class="node" aria-hidden="true">0{n}</span>'
-                   f'<a class="step-thumb" href="{watch(i)}" tabindex="-1" aria-hidden="true"><img {srcset(i)} sizes="(min-width: 1000px) 360px, 92vw" width="640" height="360" alt="" loading="lazy" decoding="async"></a>'
-                   f'<h3><a href="{watch(i)}">{q(REG[i][0])}</a></h3>' + (f'<p>{q(d)}</p>' if d else "") + '</li>')
+                   f'<a class="step-thumb" href="/videos/{vslug(i)}/" tabindex="-1" aria-hidden="true"><img {srcset(i)} sizes="(min-width: 1000px) 360px, 92vw" width="640" height="360" alt="" loading="lazy" decoding="async"></a>'
+                   f'<h3><a href="/videos/{vslug(i)}/">{q(REG[i][0])}</a></h3>' + (f'<p>{q(d)}</p>' if d else "") + '</li>')
     return '<ol class="steps">' + "".join(out) + "</ol>"
 
 def topic_cards():
     out = []
     for slug, title, line in TOPICS:
-        out.append(f'<li class="tcard glow reveal">{icon(slug, "ico big")}<h3><a href="/topics/{slug}/">{q(title)}</a></h3>'
+        listed = [x[0] for x in TOPIC_PAGES[slug]["vids"] or []]
+        empty = not listed and not any(slug in v.get("topics", []) for v in VIDEOS)
+        soon = '<span class="soon">Coming soon</span>' if empty else ""
+        out.append(f'<li class="tcard glow reveal">{icon(slug, "ico big")}<h3><a href="/topics/{slug}/">{q(title)}</a></h3>{soon}'
                    f'<p>{q(line)}</p><span class="path" aria-hidden="true">/topics/{slug}/</span>{icon("arrow", "ico go")}</li>')
     return '<ul class="bento">' + "".join(out) + "</ul>"
 
@@ -151,7 +160,7 @@ def sec_head(n, h2, intro="", more=None):
     i = f'<p class="intro">{intro}</p>' if intro else ""
     return f'<div class="sec-head reveal"><div><span class="eyebrow" aria-hidden="true">{n}</span><h2>{h2}</h2>{i}</div>{m}</div>'
 
-def page(path, title, desc, body, current=None, noindex=False):
+def page(path, title, desc, body, current=None, noindex=False, image=None, image_size=(1200, 630), image_alt="Wanna Know Tech logo", ld=""):
     canon = SITE + path
     nav = "".join(
         f'<li><a href="{h}"' + (' aria-current="page"' if current == h else '') + f'>{n}</a></li>'
@@ -173,18 +182,20 @@ def page(path, title, desc, body, current=None, noindex=False):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{SITE}/assets/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Wanna Know Tech logo">
+<meta property="og:image" content="{image or SITE + "/assets/og-image.png"}">
+<meta property="og:image:width" content="{image_size[0]}">
+<meta property="og:image:height" content="{image_size[1]}">
+<meta property="og:image:alt" content="{image_alt}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{image or SITE + "/assets/og-image.png"}">
 <meta name="theme-color" content="#00061C">
 <link rel="icon" href="/assets/favicon-32.png?v={LOGO_V}" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v={LOGO_V}">
 <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={CSS_V}">
-<script>document.documentElement.classList.add("js")</script>
-<script src="/assets/site.js" defer></script>
+<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<script src="/assets/js-flag.js"></script>
+<script src="/assets/site.js?v={JS_V}" defer></script>{ld}
 </head>
 <body>
 {SPRITE}
@@ -213,86 +224,6 @@ def hero(h1, sub, buttons="", path=None, extra=""):
             f'<h1>{h1}</h1><p class="sub">{sub}</p>{buttons}{extra}</div></section>')
 
 pages = {}
-
-# ---- Home
-H1 = "Tech explained. Plainly."
-q(H1)
-h1 = 'Tech explained. <span class="grad">Plainly.</span><span class="cursor" aria-hidden="true"></span>'
-lead = LATEST[0]
-ticker_items = "".join(f'<li><a href="/topics/{s}/" tabindex="-1">{q(t)}</a></li>' for s, t, _ in TOPICS)
-home = f"""
-<section class="hero">
-<div class="grid-bg" aria-hidden="true"></div>
-<svg class="traces" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<path d="M0 520 H260 L320 460 H520"/><path d="M1440 140 H1180 L1120 200 H980 L940 240"/><path d="M1440 600 H1240 L1190 550 H1060"/><path d="M0 180 H120 L170 230 H300"/>
-<circle cx="520" cy="460" r="4"/><circle cx="940" cy="240" r="4"/><circle cx="1060" cy="550" r="4"/><circle cx="300" cy="230" r="4"/>
-</svg>
-<div class="wrap hero-grid">
-<div class="hero-copy">
-<h1>{h1}</h1>
-<p class="sub">{q("The technology behind things that make you curious, one idea at a time. Short videos, no jargon.")}</p>
-<p class="cta"><a class="btn primary" href="{YT}">{icon("youtube")}{q("Watch on YouTube")}</a><a class="btn ghost" href="/videos/#start-here">{q("Start here")} {icon("arrow")}</a></p>
-</div>
-<div class="hero-visual">
-<div class="window">
-<div class="titlebar" aria-hidden="true"><i></i><i></i><i></i><span>{q("wannaknowtech.com")}</span></div>
-{facade(lead, "(min-width: 1000px) 620px, 92vw", eager=True)}
-<div class="window-foot">{f'<span class="chip" aria-hidden="true">{REG[lead][2]}</span>' if REG[lead][2] else ""}<a href="/videos/{vslug(lead)}/">{qt(lead, REG[lead][0])}</a></div>
-</div>
-<img class="badge" src="/assets/logo-96.png?v={LOGO_V}" width="88" height="88" alt="" aria-hidden="true">
-</div>
-</div>
-<div class="ticker" aria-hidden="true"><ul>{ticker_items}{ticker_items}</ul></div>
-</section>
-
-<section class="sec wrap">
-{sec_head("01", q("Latest videos"), q("Fresh from the channel."), (q("See all videos"), "/videos/"))}
-<ul class="vgrid home-latest">{video_card(LATEST[0], feature=True)}{video_card(LATEST[1])}{video_card(LATEST[2])}</ul>
-</section>
-
-<section class="sec wrap">
-{sec_head("02", q("Shorts"), q("The quick version. Under a minute each."), (q("More Shorts"), YT + "/shorts"))}
-<ul class="sgrid stagger">{"".join(short_card(i) for i in SHORTS_HOME)}</ul>
-</section>
-
-<section class="sec wrap">
-{sec_head("03", q("New to home labs? Start here."), q(HOME_INTRO_NOTE))}
-{steps(START)}
-</section>
-
-<section class="sec wrap">
-{sec_head("04", q("Browse by topic"))}
-{topic_cards()}
-</section>
-
-<section class="sec wrap">
-<div class="band reveal">
-<div class="band-copy"><span class="eyebrow" aria-hidden="true">05</span><h2>{q("Find Wanna Know Tech everywhere")}</h2>
-<p>{q("Short clips and quick tips land on the socials. The full videos live on YouTube.")}</p>
-<a class="more" href="/links/">{q("All links")} {icon("arrow")}</a></div>
-{social_tiles()}
-</div>
-</section>
-"""
-pages["index.html"] = page("/", q(BRAND["home_title"]),
-    q(BRAND["home_description"]), home, current="/")
-
-# ---- Videos
-videos = hero(q("All the videos"), q("Full explainers and quick Shorts. New ones go up on YouTube first."),
-    f'<p class="cta"><a class="btn primary" href="{YT}?sub_confirmation=1">{icon("youtube")}{q("Subscribe on YouTube")}</a></p>', path="/videos/") + f"""
-<section class="sec wrap" id="start-here">{sec_head("01", q("Start here"), q(VIDEOS_START_NOTE))}{steps(START)}</section>
-<section class="sec wrap">{sec_head("02", q("Full videos"))}<ul class="vgrid">{"".join(video_card(i, summary=True) for i in FULL)}</ul></section>
-<section class="sec wrap">{sec_head("03", q("Shorts"))}<ul class="sgrid five">{"".join(short_card(i, summary=True) for i in SHORTS_ALL)}</ul></section>
-<section class="sec wrap"><a class="bigcta glow reveal" href="{YT}">{icon("youtube", "ico big")}<span>{q("Watch everything on YouTube")}</span>{icon("arrow", "ico go")}</a></section>
-"""
-pages["videos/index.html"] = page("/videos/", q("Videos | Wanna Know Tech"),
-    q("Every Wanna Know Tech video and Short in one place: how interesting tech works, from home labs and mini PCs to maker projects, AI, robotics and space."), videos, current="/videos/")
-
-# ---- Topics index
-pages["topics/index.html"] = page("/topics/", q("Topics | Wanna Know Tech"),
-    q("Browse Wanna Know Tech by topic, from home labs and mini PCs to maker projects, AI, robotics and space."),
-    hero(q("Pick a topic"), q("Each page collects the videos on one subject, so you can go deep without digging."), path="/topics/") +
-    f'<section class="sec wrap">{topic_cards()}</section>', current="/topics/")
 
 # ---- Topic pages
 def tvid(i, short=False, note=""):
@@ -374,11 +305,93 @@ for slug, t in TOPIC_PAGES.items():
     if t["nxt"]:
         line, name, href = t["nxt"]
         nxt = f'<a class="bigcta glow reveal" href="{href}"><span class="nl">{q(line)}</span><strong>{q(name)}</strong>{icon("arrow", "ico go")}</a>'
-    b = hero(q(t["h1"]), q(t["sub"]), path=f"/topics/{slug}/", extra=icon(slug, "ico hero-ico")) + \
+    b = hero(q(t["h1"]), q(t["sub"]) + ("" if vids else ' <span class="soon">Coming soon</span>'), path=f"/topics/{slug}/", extra=icon(slug, "ico hero-ico")) + \
         f'<section class="sec wrap topic-layout"><div class="prose reveal">{prose}</div>{side}</section>' + \
         (EXPLAINERS.get(slug, "")) + \
         (f'<section class="sec wrap">{nxt}</section>' if nxt else "")
     pages[f"topics/{slug}/index.html"] = page(f"/topics/{slug}/", q(t["title"]), q(t["desc"]), b, current="/topics/")
+
+
+# ---- Home
+H1 = "Tech explained. Plainly."
+q(H1)
+h1 = 'Tech explained. <span class="grad">Plainly.</span><span class="cursor" aria-hidden="true"></span>'
+lead = LATEST[0]
+ticker_items = "".join(f'<li><a href="/topics/{s}/" tabindex="-1">{q(t)}</a></li>' for s, t, _ in TOPICS)
+home = f"""
+<section class="hero">
+<div class="grid-bg" aria-hidden="true"></div>
+<svg class="traces" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M0 520 H260 L320 460 H520"/><path d="M1440 140 H1180 L1120 200 H980 L940 240"/><path d="M1440 600 H1240 L1190 550 H1060"/><path d="M0 180 H120 L170 230 H300"/>
+<circle cx="520" cy="460" r="4"/><circle cx="940" cy="240" r="4"/><circle cx="1060" cy="550" r="4"/><circle cx="300" cy="230" r="4"/>
+</svg>
+<div class="wrap hero-grid">
+<div class="hero-copy">
+<h1>{h1}</h1>
+<p class="sub">{q("The technology behind things that make you curious, one idea at a time. Short videos, no jargon.")}</p>
+<p class="cta"><a class="btn primary" href="{YT}">{icon("youtube")}{q("Watch on YouTube")}</a><a class="btn ghost" href="/videos/#start-here">{q("Start here")} {icon("arrow")}</a></p>
+</div>
+<div class="hero-visual">
+<div class="window">
+<div class="titlebar" aria-hidden="true"><i></i><i></i><i></i><span>{q("wannaknowtech.com")}</span></div>
+{facade(lead, "(min-width: 1000px) 620px, 92vw", eager=True)}
+<div class="window-foot">{f'<span class="chip" aria-hidden="true">{REG[lead][2]}</span>' if REG[lead][2] else ""}<a href="/videos/{vslug(lead)}/">{qt(lead, REG[lead][0])}</a></div>
+</div>
+<img class="badge" src="/assets/logo-96.png?v={LOGO_V}" width="88" height="88" alt="" aria-hidden="true">
+</div>
+</div>
+<div class="ticker" aria-hidden="true"><ul>{ticker_items}{ticker_items}</ul></div>
+</section>
+
+<section class="sec wrap">
+{sec_head("01", q("Latest videos"), q("Fresh from the channel."), (q("See all videos"), "/videos/"))}
+<ul class="vgrid home-latest">{video_card(FULL[1], feature=True)}{"".join(video_card(i) for i in FULL[2:4])}</ul>
+</section>
+
+<section class="sec wrap">
+{sec_head("02", q("Shorts"), q("The quick version. Under a minute each."), (q("More Shorts"), YT + "/shorts"))}
+<ul class="sgrid stagger">{"".join(short_card(i) for i in SHORTS_HOME)}</ul>
+</section>
+
+<section class="sec wrap">
+{sec_head("03", q("New to home labs? Start here."), q(HOME_INTRO_NOTE))}
+{steps(START)}
+</section>
+
+<section class="sec wrap">
+{sec_head("04", q("Browse by topic"))}
+{topic_cards()}
+</section>
+
+<section class="sec wrap">
+<div class="band reveal">
+<div class="band-copy"><span class="eyebrow" aria-hidden="true">05</span><h2>{q("Find Wanna Know Tech everywhere")}</h2>
+<p>{q("Short clips and quick tips land on the socials. The full videos live on YouTube.")}</p>
+<a class="more" href="/links/">{q("All links")} {icon("arrow")}</a></div>
+{social_tiles()}
+</div>
+</section>
+"""
+pages["index.html"] = page("/", q(BRAND["home_title"]),
+    q(BRAND["home_description"]), home, current="/")
+
+# ---- Videos
+videos = hero(q("All the videos"), q("Full explainers and quick Shorts. New ones go up on YouTube first."),
+    f'<p class="cta"><a class="btn primary" href="{YT}?sub_confirmation=1">{icon("youtube")}{q("Subscribe on YouTube")}</a></p>', path="/videos/") + f"""
+<section class="sec wrap" id="start-here">{sec_head("01", q("Start here"), q(VIDEOS_START_NOTE))}{steps(START)}</section>
+<section class="sec wrap">{sec_head("02", q("Full videos"))}<ul class="vgrid">{"".join(video_card(i, summary=True) for i in FULL)}</ul></section>
+<section class="sec wrap">{sec_head("03", q("Shorts"))}<ul class="sgrid five">{"".join(short_card(i, summary=True) for i in SHORTS_ALL)}</ul></section>
+<section class="sec wrap"><a class="bigcta glow reveal" href="{YT}">{icon("youtube", "ico big")}<span>{q("Watch everything on YouTube")}</span>{icon("arrow", "ico go")}</a></section>
+"""
+pages["videos/index.html"] = page("/videos/", q("Videos | Wanna Know Tech"),
+    q("Every Wanna Know Tech video and Short in one place: how interesting tech works, from home labs and mini PCs to maker projects, AI, robotics and space."), videos, current="/videos/")
+
+# ---- Topics index
+pages["topics/index.html"] = page("/topics/", q("Topics | Wanna Know Tech"),
+    q("Browse Wanna Know Tech by topic, from home labs and mini PCs to maker projects, AI, robotics and space."),
+    hero(q("Pick a topic"), q("Each page collects the videos on one subject, so you can go deep without digging."), path="/topics/") +
+    f'<section class="sec wrap">{topic_cards()}</section>', current="/topics/")
+
 
 # ---- About
 about = hero(q("About Wanna Know Tech"), q("Curious first. Jargon optional."), path="/about/") + f"""<section class="sec wrap about-layout">
@@ -421,9 +434,57 @@ def strip_self_links(text):
     text = SELF_LINK.sub("", text or "")
     return re.sub(r"\n[ \t]*(?:\n[ \t]*)+", "\n\n", text).strip()
 
-def desc_html(text):
-    paras = [p for p in re.split(r"\n\s*\n", text or "") if p.strip()]
-    return "".join("<p>" + "<br>".join(E(line) for line in p.strip().splitlines()) + "</p>" for p in paras)
+CHAPTER = re.compile(r"^\s*(?:\d+:)?\d{1,2}:\d{2}\s+\S")
+HASHTAGS = re.compile(r"^(?:#\w+\s*)+$")
+VOICE_NOTE = re.compile(r"(?i)^the narration in this video uses an ai-generated voice\.?$")
+
+def seconds(stamp):
+    n = 0
+    for part in stamp.split(":"):
+        n = n * 60 + int(part)
+    return n
+
+def iso_duration(length):
+    """'2:38' -> 'PT2M38S', '1:02:03' -> 'PT1H2M3S'; '' when there is no length."""
+    if not re.fullmatch(r"\d+(?::\d{2}){1,2}", length or ""):
+        return ""
+    parts = [int(x) for x in length.split(":")]
+    h, m, sec = parts if len(parts) == 3 else [0] + parts
+    return "PT" + (f"{h}H" if h else "") + (f"{m}M" if m else "") + (f"{sec}S" if sec or not (h or m) else "")
+
+def desc_html(text, video_id=None):
+    """Description paragraphs; with a video id, chapter lines become links that seek the player,
+    hashtag-only lines become tag pills, and the AI-voice note is set off as a muted line."""
+    out = []
+    for p in re.split(r"\n\s*\n", text or ""):
+        buf, chapters, tags = [], [], []
+        def flush():
+            if buf:
+                out.append("<p>" + "<br>".join(buf) + "</p>"); buf.clear()
+            if chapters:
+                out.append('<ol class="chapters">' + "".join(chapters) + "</ol>"); chapters.clear()
+            if tags:
+                out.append('<ul class="tags" aria-label="Tags">' + "".join(tags) + "</ul>"); tags.clear()
+        for line in (l.strip() for l in p.strip().splitlines()):
+            if not line:
+                continue
+            if video_id and CHAPTER.match(line):
+                if buf or tags: flush()
+                stamp, label = line.split(None, 1)
+                sec = seconds(stamp)
+                chapters.append(f'<li><a class="chapter" href="{watch(video_id)}&amp;t={sec}s" data-seconds="{sec}">'
+                                f'<span class="t">{E(stamp)}</span><span>{E(label)}</span></a></li>')
+            elif video_id and HASHTAGS.match(line):
+                if buf or chapters: flush()
+                tags += [f"<li>{E(t)}</li>" for t in line.split()]
+            elif video_id and VOICE_NOTE.match(line):
+                flush()
+                out.append(f'<p class="voice-note">{E(line)}</p>')
+            else:
+                if chapters or tags: flush()
+                buf.append(E(line))
+        flush()
+    return "".join(out)
 
 for v in VIDEOS:
     i, short = v["id"], v["short"]
@@ -448,12 +509,26 @@ for v in VIDEOS:
     body = hero(title, f'<time datetime="{E(v["published"])}">{date}</time>', path=path) + f"""
 <section class="sec wrap watch">
 {player}
-<div class="prose reveal">{desc_html(desc)}</div>
+<div class="prose reveal">{desc_html(desc, i)}</div>
 <p class="cta reveal"><a class="btn primary" href="{yt}">{icon("youtube")}{q("Watch on YouTube")}</a>{topic_links}<a class="btn ghost" href="/videos/">{q("See all videos")} {icon("arrow")}</a></p>
 </section>
 """
     meta = E(" ".join(desc.split())[:155]) or title
-    pages[f"videos/{s}/index.html"] = page(path, f"{title} | Wanna Know Tech", meta, body, current="/videos/")
+    thumb = f"{SITE}/assets/thumbs/{i}.webp"
+    size = (540, 960) if short else (960, 540)
+    video = {"@context": "https://schema.org", "@type": "VideoObject", "name": v["title"],
+             "description": " ".join(desc.split()) or v["title"], "thumbnailUrl": [thumb],
+             "uploadDate": v["published"], "embedUrl": f"https://www.youtube-nocookie.com/embed/{i}", "contentUrl": yt}
+    if iso_duration(v.get("length", "")):
+        video["duration"] = iso_duration(v["length"])
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Videos", "item": SITE + "/videos/"},
+        {"@type": "ListItem", "position": 3, "name": v["title"], "item": SITE + path}]}
+    ld = "".join('<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("<", "\\u003c") + "</" + "script>"
+                 for d in (video, crumbs))
+    pages[f"videos/{s}/index.html"] = page(path, f"{title} | Wanna Know Tech", meta, body, current="/videos/",
+                                          image=thumb, image_size=size, image_alt=title, ld=ld)
     if s != i:  # old address: send visitors and search engines on to the permanent page
         pages[f"videos/{i}/index.html"] = f"""<!doctype html>
 <html lang="en">
