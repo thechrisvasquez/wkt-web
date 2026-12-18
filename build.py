@@ -9,6 +9,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 KIT = os.path.join(ROOT, "content", "content.md")  # read-only copy of the content kit
 SITE = "https://wannaknowtech.com"
 CSS_V = hashlib.sha256(open(os.path.join(ROOT, "assets", "site.css"), "rb").read()).hexdigest()[:8]
+LOGO_V = hashlib.sha256(open(os.path.join(ROOT, "assets", "logo-512.png"), "rb").read()).hexdigest()[:8]
 E = html.escape
 
 YT = "https://www.youtube.com/@WannaKnowTech"
@@ -176,8 +177,8 @@ def page(path, title, desc, body, current=None, noindex=False):
 <meta property="og:image:alt" content="Wanna Know Tech logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#00061C">
-<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" href="/assets/favicon-32.png?v={LOGO_V}" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v={LOGO_V}">
 <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={CSS_V}">
 <script>document.documentElement.classList.add("js")</script>
@@ -187,7 +188,7 @@ def page(path, title, desc, body, current=None, noindex=False):
 {SPRITE}
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap">
-<a class="brand" href="/"><img src="/assets/logo-96.png" width="40" height="40" alt="Wanna Know Tech logo"><span>Wanna Know Tech</span></a>
+<a class="brand" href="/"><img src="/assets/logo-96.png?v={LOGO_V}" width="40" height="40" alt="Wanna Know Tech logo"><span>Wanna Know Tech</span></a>
 <nav aria-label="Main"><ul>{nav}</ul></nav>
 </div></header>
 <main id="main">
@@ -195,7 +196,7 @@ def page(path, title, desc, body, current=None, noindex=False):
 </main>
 <footer class="site-foot">
 <div class="wrap foot-grid">
-<div class="foot-brand"><img src="/assets/logo-96.png" width="44" height="44" alt="" loading="lazy"><div><strong>Wanna Know Tech</strong><p>{q("Home lab & tech explainers.")}</p></div></div>
+<div class="foot-brand"><img src="/assets/logo-96.png?v={LOGO_V}" width="44" height="44" alt="" loading="lazy"><div><strong>Wanna Know Tech</strong><p>{q("Home lab & tech explainers.")}</p></div></div>
 <nav aria-label="Footer"><ul class="foot-links">{foot_links}</ul><ul class="foot-social">{foot_social}</ul></nav>
 </div>
 <div class="wrap"><p class="wordmark" aria-hidden="true">Wanna Know Tech</p><p class="copy">{q("© 2026 Wanna Know Tech")}</p></div>
@@ -237,7 +238,7 @@ home = f"""
 {facade(lead, "(min-width: 1000px) 620px, 92vw", eager=True)}
 <div class="window-foot">{f'<span class="chip" aria-hidden="true">{REG[lead][2]}</span>' if REG[lead][2] else ""}<a href="/videos/{vslug(lead)}/">{qt(lead, REG[lead][0])}</a></div>
 </div>
-<img class="badge" src="/assets/logo-96.png" width="88" height="88" alt="" aria-hidden="true">
+<img class="badge" src="/assets/logo-96.png?v={LOGO_V}" width="88" height="88" alt="" aria-hidden="true">
 </div>
 </div>
 <div class="ticker" aria-hidden="true"><ul>{ticker_items}{ticker_items}</ul></div>
@@ -386,7 +387,7 @@ about = hero(q("About Wanna Know Tech"), q("Curious first. Jargon optional."), p
 <p>{q("From home labs and mini PCs to maker projects, AI, robotics, and space, if it's interesting tech, it's fair game.")}</p>
 <p class="cta"><a class="btn primary" href="{YT}">{icon("youtube")}{q("Watch on YouTube")}</a><a class="btn ghost" href="/links/">{q("Follow along")} {icon("arrow")}</a></p>
 </div>
-<div class="about-art reveal" aria-hidden="true"><div class="orbit"></div><img src="/assets/logo-512.png" width="320" height="320" alt="" loading="lazy"></div>
+<div class="about-art reveal" aria-hidden="true"><div class="orbit"></div><img src="/assets/logo-512.png?v={LOGO_V}" width="320" height="320" alt="" loading="lazy"></div>
 </section>"""
 pages["about/index.html"] = page("/about/", q("About | Wanna Know Tech"),
     q("Wanna Know Tech breaks down how interesting tech actually works. One idea per video, no jargon."), about, current="/about/")
@@ -394,7 +395,7 @@ pages["about/index.html"] = page("/about/", q("About | Wanna Know Tech"),
 # ---- Links
 DESC = {"YouTube": "Full videos and Shorts", "X": "Quick tips and home lab talk", "Instagram": "Short clips and explainers", "TikTok": "Short clips and explainers"}
 links = f"""<section class="phero links-hero"><div class="grid-bg" aria-hidden="true"></div><div class="wrap">
-<div class="logo-glow"><img src="/assets/logo-512.png" width="200" height="200" alt="Wanna Know Tech logo" fetchpriority="high"></div>
+<div class="logo-glow"><img src="/assets/logo-512.png?v={LOGO_V}" width="200" height="200" alt="Wanna Know Tech logo" fetchpriority="high"></div>
 <h1>{q("Wanna Know Tech, everywhere")}</h1><p class="sub">{q("Full videos on YouTube. Short clips and quick tips on the socials.")}</p>
 {social_tiles(DESC)}
 <p class="small">{q("wannaknowtech.com")}</p></div></section>"""
