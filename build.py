@@ -49,6 +49,9 @@ TOPICS = [
  ("ai-robotics-space", "AI, Robotics & Space", "What's new, explained without the hype."),
 ]
 PLACEHOLDER = "First videos on the way. Until then, the channel has everything so far."
+# Copy that contains double quotes, kept out of f-string expressions (a backslash there fails on Python 3.11).
+HOME_INTRO_NOTE = "Three short videos, in order. Watch them back to back and you'll know more than most people who nod along when someone says \"home lab.\""
+VIDEOS_START_NOTE = "New to the channel? Watch these in order. They go from \"what even is a home lab\" to running your own stuff at home."
 
 
 NAV = [("/videos/", "Videos"), ("/topics/", "Topics"), ("/about/", "About"), ("/links/", "Follow")]
@@ -90,12 +93,13 @@ def icon(name, cls="ico"):
 
 # ---- partials
 def srcset(i):
+    i = E(i)
     return (f'src="/assets/thumbs/{i}-640.webp" srcset="/assets/thumbs/{i}-640.webp 640w, /assets/thumbs/{i}.webp 960w"')
 
 def facade(i, sizes, eager=False):
     t = E(BY_ID[i]["title"])
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    return (f'<a class="facade" href="{watch(i)}" aria-label="Play: {t}" data-id="{i}" data-title="{t}">'
+    return (f'<a class="facade" href="{watch(E(i))}" aria-label="Play: {t}" data-id="{E(i)}" data-title="{t}">'
             f'<img {srcset(i)} sizes="{sizes}" width="640" height="360" alt="" {load} decoding="async">'
             f'<span class="play" aria-hidden="true">{icon("play")}</span></a>')
 
@@ -103,7 +107,7 @@ def video_card(i, summary=False, feature=False):
     t, s, l = REG[i]
     sizes = "(min-width: 1000px) 700px, 92vw" if feature else "(min-width: 1000px) 400px, (min-width: 640px) 45vw, 92vw"
     summ = f'<p>{qt(i, s)}</p>' if summary and s else ""
-    chip = f'<span class="chip" aria-hidden="true">{l}</span>' if l else ""
+    chip = f'<span class="chip" aria-hidden="true">{E(l)}</span>' if l else ""
     return (f'<li class="vcard{" feature" if feature else ""} reveal">{facade(i, sizes)}'
             f'<div class="vbody">{chip}'
             f'<h3><a href="/videos/{vslug(i)}/">{qt(i, t)}</a></h3>{summ}</div></li>')
@@ -111,9 +115,9 @@ def video_card(i, summary=False, feature=False):
 def short_card(i, summary=False):
     t, s, l = SHORT[i]
     summ = f'<p>{qt(i, s)}</p>' if summary and s else ""
-    chip = f'<span class="chip" aria-hidden="true">{l}</span>' if l else ""
-    return (f'<li class="scard reveal"><a class="phone" href="{shorts(i)}" aria-label="{E(t)}">'
-            f'<img src="/assets/thumbs/{i}.webp" width="540" height="960" alt="" loading="lazy" decoding="async">'
+    chip = f'<span class="chip" aria-hidden="true">{E(l)}</span>' if l else ""
+    return (f'<li class="scard reveal"><a class="phone" href="{shorts(E(i))}" aria-label="{E(t)}">'
+            f'<img src="/assets/thumbs/{E(i)}.webp" width="540" height="960" alt="" loading="lazy" decoding="async">'
             f'<span class="play" aria-hidden="true">{icon("play")}</span>{chip}</a>'
             f'<h3><a href="/videos/{vslug(i)}/">{qt(i, t)}</a></h3>{summ}</li>')
 
@@ -146,7 +150,10 @@ def sec_head(n, h2, intro="", more=None):
 
 def page(path, title, desc, body, current=None, noindex=False):
     canon = SITE + path
-    nav = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if current == h else ""}>{n}</a></li>' for h, n in NAV)
+    nav = "".join(
+        f'<li><a href="{h}"' + (' aria-current="page"' if current == h else '') + f'>{n}</a></li>'
+        for h, n in NAV
+    )
     robots = '\n<meta name="robots" content="noindex">' if noindex else ""
     foot_links = "".join(f'<li><a href="{h}">{n}</a></li>' for h, n in [("/videos/", "Videos"), ("/topics/", "Topics"), ("/about/", "About"), ("/links/", "Links")])
     foot_social = "".join(f'<li><a href="{u}" aria-label="{n}">{icon(SOCIAL_ICON[n])}</a></li>' for n, u in SOCIAL)
@@ -247,7 +254,7 @@ home = f"""
 </section>
 
 <section class="sec wrap">
-{sec_head("03", q("New to home labs? Start here."), q("Three short videos, in order. Watch them back to back and you'll know more than most people who nod along when someone says \"home lab.\""))}
+{sec_head("03", q("New to home labs? Start here."), q(HOME_INTRO_NOTE))}
 {steps(START)}
 </section>
 
@@ -271,7 +278,7 @@ pages["index.html"] = page("/", q("Wanna Know Tech | Home Lab & Tech Explainers"
 # ---- Videos
 videos = hero(q("All the videos"), q("Full explainers and quick Shorts. New ones go up on YouTube first."),
     f'<p class="cta"><a class="btn primary" href="{YT}?sub_confirmation=1">{icon("youtube")}{q("Subscribe on YouTube")}</a></p>', path="/videos/") + f"""
-<section class="sec wrap" id="start-here">{sec_head("01", q("Start here"), q("New to the channel? Watch these in order. They go from \"what even is a home lab\" to running your own stuff at home."))}{steps(START)}</section>
+<section class="sec wrap" id="start-here">{sec_head("01", q("Start here"), q(VIDEOS_START_NOTE))}{steps(START)}</section>
 <section class="sec wrap">{sec_head("02", q("Full videos"))}<ul class="vgrid">{"".join(video_card(i, summary=True) for i in FULL)}</ul></section>
 <section class="sec wrap">{sec_head("03", q("Shorts"))}<ul class="sgrid five">{"".join(short_card(i, summary=True) for i in SHORTS_ALL)}</ul></section>
 <section class="sec wrap"><a class="bigcta glow reveal" href="{YT}">{icon("youtube", "ico big")}<span>{q("Watch everything on YouTube")}</span>{icon("arrow", "ico go")}</a></section>
@@ -333,14 +340,14 @@ TOPIC_PAGES = {
 def topic_video(i, short, note):
     if short:
         t, _, l = SHORT[i]
-        img = f'<img src="/assets/thumbs/{i}.webp" width="540" height="960" alt="" loading="lazy" decoding="async">'
-        url, kind = shorts(i), '<span class="kind">· Short</span>'
+        img = f'<img src="/assets/thumbs/{E(i)}.webp" width="540" height="960" alt="" loading="lazy" decoding="async">'
+        url, kind = shorts(E(i)), '<span class="kind">· Short</span>'
     else:
         t, _, l = REG[i]
-        img = f'<img src="/assets/thumbs/{i}-640.webp" width="640" height="360" alt="" loading="lazy" decoding="async">'
-        url, kind = watch(i), ""
+        img = f'<img src="/assets/thumbs/{E(i)}-640.webp" width="640" height="360" alt="" loading="lazy" decoding="async">'
+        url, kind = watch(E(i)), ""
     n = f' <span class="note">{q(note)}</span>' if note else ""
-    chip = f'<span class="chip" aria-hidden="true">{l}</span>' if l else ""
+    chip = f'<span class="chip" aria-hidden="true">{E(l)}</span>' if l else ""
     return (f'<li class="tv{" is-short" if short else ""} glow"><a class="tv-thumb" href="{url}" tabindex="-1" aria-hidden="true">{img}<span class="play">{icon("play")}</span></a>'
             f'<div>{chip}<h3><a href="/videos/{vslug(i)}/">{qt(i, t)}</a>{kind}{n}</h3></div></li>')
 

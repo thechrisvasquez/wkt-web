@@ -121,8 +121,13 @@ def main():
         if i in known:
             known[i].update(published=published, description=desc)
             continue
+        # For topics, drop hashtags (most descriptions repeat the same ones) and the AI narration
+        # disclaimer, so a video that only mentions an AI voice is not filed under AI.
+        clean_for_topics = re.sub(r"(?i)\bthe narration in this video uses an ai-generated voice\.?", "", desc)
+        clean_for_topics = re.sub(r"(?i)\bai[- ]generated\b", "", clean_for_topics)
+        clean_for_topics = re.sub(r"#\w+", "", clean_for_topics)
         v = dict(id=i, title=title, published=published, description=desc, short=short,
-                 topics=topics_for(title + "\n" + re.sub(r"#\w+", "", desc), cfg["topics"]))  # hashtags dropped: most descriptions repeat the same ones
+                 topics=topics_for(title + "\n" + clean_for_topics, cfg["topics"]))
         length = fetch_length(i)
         if length:
             v["length"] = length

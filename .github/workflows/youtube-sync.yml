@@ -38,7 +38,13 @@ jobs:
           if [ -z "$(git status --porcelain)" ]; then
             echo "No changes."; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          git add -A
+          # Stage only the paths the sync and build write. -A also stages deletions inside them,
+          # and paths that do not exist (or are not tracked) are skipped so git add cannot fail.
+          paths=()
+          for p in content/videos.json content/new-videos.json assets/thumbs index.html 404.html sitemap.xml robots.txt about links topics videos; do
+            if [ -e "$p" ] || [ -n "$(git ls-files -- "$p")" ]; then paths+=("$p"); fi
+          done
+          if [ ${#paths[@]} -gt 0 ]; then git add -A -- "${paths[@]}"; fi
           if [ -f content/new-videos.json ] && ! git diff --cached --quiet -- content/new-videos.json; then
             python3 -c 'import json; print("\n".join("New video: " + v["title"].replace("\n", " ") for v in json.load(open("content/new-videos.json"))["videos"]))' > /tmp/msg.txt
             {
