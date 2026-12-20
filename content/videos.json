@@ -1,6 +1,29 @@
 {
   "videos": [
     {
+      "id": "Y-aEufpvRDI",
+      "title": "Automate Your Password Vault (Without Relying on AI)",
+      "published": "2026-12-20T15:08:44+00:00",
+      "description": "Forgetting the password to an old account right when you need it is a lesson you only learn once. Trying to remember harder isn't the fix. Building a password vault workflow that runs on its own is.\n\nThis video covers the two traps beginners fall into with password vaults, a 3-step workflow where you stay in the loop while AI acts as a tutor, the graduation ladder from guided to independent, and a simple rule for what is safe to share with AI and what should never leave your vault.\n\nMore at https://wannaknowtech.com\n\nThe narration in this video uses an AI-generated voice.\n\n0:00 The Locked-Out Nightmare\n0:13 Human + AI + Vault\n0:26 Two Beginner Traps\n0:45 The 3-Step Safe Workflow\n1:18 The Graduation Ladder\n1:43 Safe vs. Never Share With AI\n1:53 Quick Recap\n\n#PasswordSecurity #AI",
+      "short": false,
+      "topics": [
+        "ai-robotics-space"
+      ],
+      "slug": "automate-your-password-vault-without-relying-on-ai"
+    },
+    {
+      "id": "g33kfvwWa2o",
+      "title": "Your Own Password Vault: Zero-Knowledge Encryption and Self-Hosting Explained Plainly",
+      "published": "2026-12-20T15:04:39+00:00",
+      "description": "Most of us reuse the same few passwords almost everywhere, even though we know we shouldn't. A password vault fixes that: you remember one strong master password, and it remembers a random one for every account.\n\nMost people let a cloud company hold that vault. This video walks through what changes when you run your own vault on a laptop, a mini PC or a small home server: how zero-knowledge encryption keeps the server from seeing your logins, how a cloud vault and a self-hosted vault compare, the three things that matter when you host your own, and how to pick the setup you'll actually keep running.\n\nMore at https://wannaknowtech.com\n\nThe narration in this video uses an AI-generated voice.\n\n0:00 The Password Reuse Trap\n0:26 Zero-Knowledge Encryption\n0:50 Cloud vs. Self-Hosted Vault\n1:18 Three Self-Hosting Essentials\n1:48 Which Setup Fits You\n2:04 Quick Recap\n\n#PasswordManager #SelfHosted",
+      "short": false,
+      "topics": [
+        "home-labs",
+        "mini-pcs"
+      ],
+      "slug": "your-own-password-vault"
+    },
+    {
       "id": "8qyeq78Xqsc",
       "title": "VM or Container? Why Most Builders Use Both",
       "published": "2026-12-18T17:52:35+00:00",

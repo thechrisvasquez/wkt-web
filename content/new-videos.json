@@ -1,60 +1,27 @@
 {
   "videos": [
     {
-      "id": "8qyeq78Xqsc",
-      "title": "VM or Container? Why Most Builders Use Both",
-      "published": "2026-12-18T17:52:35+00:00",
-      "short": true,
-      "topics": [
-        "virtualization"
-      ],
-      "page": "/videos/vm-or-container/",
-      "youtube": "https://www.youtube.com/shorts/8qyeq78Xqsc"
-    },
-    {
-      "id": "JqYgRpUBxGc",
-      "title": "Not All Containers Work the Same Way",
-      "published": "2026-12-18T17:51:40+00:00",
-      "short": true,
-      "topics": [
-        "virtualization"
-      ],
-      "page": "/videos/not-all-containers-work-the-same-way/",
-      "youtube": "https://www.youtube.com/shorts/JqYgRpUBxGc"
-    },
-    {
-      "id": "wuEcP5y0uMI",
-      "title": "5 VMs or 50 Containers on One Mini PC",
-      "published": "2026-12-18T17:50:58+00:00",
-      "short": true,
-      "topics": [
-        "mini-pcs",
-        "virtualization"
-      ],
-      "page": "/videos/5-vms-or-50-containers-on-one-mini-pc/",
-      "youtube": "https://www.youtube.com/shorts/wuEcP5y0uMI"
-    },
-    {
-      "id": "Vb5G8GBczl4",
-      "title": "VMs vs. Containers Under the Hood",
-      "published": "2026-12-18T17:50:18+00:00",
-      "short": true,
-      "topics": [
-        "virtualization"
-      ],
-      "page": "/videos/vms-vs-containers-under-the-hood/",
-      "youtube": "https://www.youtube.com/shorts/Vb5G8GBczl4"
-    },
-    {
-      "id": "i0TLxBXQkxo",
-      "title": "VMs vs. Containers Explained Plainly: Which One Should You Click?",
-      "published": "2026-12-18T17:48:56+00:00",
+      "id": "Y-aEufpvRDI",
+      "title": "Automate Your Password Vault (Without Relying on AI)",
+      "published": "2026-12-20T15:08:44+00:00",
       "short": false,
       "topics": [
-        "virtualization"
+        "ai-robotics-space"
       ],
-      "page": "/videos/vms-vs-containers-explained-plainly/",
-      "youtube": "https://www.youtube.com/watch?v=i0TLxBXQkxo"
+      "page": "/videos/automate-your-password-vault-without-relying-on-ai/",
+      "youtube": "https://www.youtube.com/watch?v=Y-aEufpvRDI"
+    },
+    {
+      "id": "g33kfvwWa2o",
+      "title": "Your Own Password Vault: Zero-Knowledge Encryption and Self-Hosting Explained Plainly",
+      "published": "2026-12-20T15:04:39+00:00",
+      "short": false,
+      "topics": [
+        "home-labs",
+        "mini-pcs"
+      ],
+      "page": "/videos/your-own-password-vault/",
+      "youtube": "https://www.youtube.com/watch?v=g33kfvwWa2o"
     }
   ]
 }
