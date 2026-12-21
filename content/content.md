@@ -32,6 +32,7 @@ Main nav: Videos · Topics · About · Follow
 | X | https://x.com/WannaKnowTech |
 | Instagram | https://www.instagram.com/wannaknow.tech/ |
 | TikTok | https://www.tiktok.com/@wannaknowtech |
+| GitHub | https://github.com/thechrisvasquez/wkt-web |
 
 No Facebook link (there is no WKT Facebook page).
 
@@ -347,7 +348,7 @@ From home labs and mini PCs to maker projects, AI, robotics, and space, if it's 
 ## 12. Links / Follow (`/links/`)
 
 **SEO title:** Links | Wanna Know Tech
-**Meta description:** Find Wanna Know Tech on YouTube, X, Instagram and TikTok.
+**Meta description:** Find Wanna Know Tech on YouTube, X, Instagram, TikTok and GitHub.
 
 **Headline:** Wanna Know Tech, everywhere
 
@@ -358,6 +359,7 @@ Link buttons, in this order:
 2. **X**: Quick tips and tech talk → https://x.com/WannaKnowTech
 3. **Instagram**: Short clips and explainers → https://www.instagram.com/wannaknow.tech/
 4. **TikTok**: Short clips and explainers → https://www.tiktok.com/@wannaknowtech
+5. **GitHub**: How this site is built, checked and published → https://github.com/thechrisvasquez/wkt-web
 
 Small line under the buttons: wannaknowtech.com
 
