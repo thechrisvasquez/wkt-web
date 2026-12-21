@@ -1,6 +1,17 @@
 {
   "videos": [
     {
+      "id": "3vbW5Dilq_s",
+      "title": "How to Prompt AI: The 4-Part Blueprint for Better Answers",
+      "published": "2026-12-21T17:04:33+00:00",
+      "description": "Ever ask an AI a simple question and get back a wall of confusing, half-wrong advice? It usually isn't the tool. A vague prompt forces the AI to guess your goal, your setup and what actually matters.\n\nThis video shows how to prompt AI so it stops guessing: why short prompts like \"fix my Wi-Fi\" go sideways, a simple 4-part blueprint (context, goal, limits, check), a live before-and-after upgrade of a real prompt, and one golden safety rule for what never to paste into a chat.\n\nMore at https://wannaknowtech.com\n\nThe narration in this video uses an AI-generated voice.\n\n0:00 Better AI Prompts\n0:16 The Guesswork Tax\n0:31 The 4-Part Blueprint\n1:02 Live Prompt Upgrade\n1:21 Golden Safety Rule\n1:31 Quick Recap\n\n#AI #PromptEngineering",
+      "short": false,
+      "topics": [
+        "ai-robotics-space"
+      ],
+      "slug": "how-to-prompt-ai"
+    },
+    {
       "id": "UOQTRuU-CvA",
       "title": "Pitch, Roll & Yaw Explained in 18 Seconds",
       "published": "2026-12-21T00:56:16+00:00",

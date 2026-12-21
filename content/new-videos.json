@@ -1,91 +1,15 @@
 {
   "videos": [
     {
-      "id": "UOQTRuU-CvA",
-      "title": "Pitch, Roll & Yaw Explained in 18 Seconds",
-      "published": "2026-12-21T00:56:16+00:00",
-      "short": true,
-      "topics": [
-        "ai-robotics-space"
-      ],
-      "page": "/videos/pitch-roll-yaw-explained-in-18-seconds/",
-      "youtube": "https://www.youtube.com/shorts/UOQTRuU-CvA"
-    },
-    {
-      "id": "KCuEGOjADBM",
-      "title": "How a Rocket Feels Motion Without GPS",
-      "published": "2026-12-21T00:55:41+00:00",
-      "short": true,
-      "topics": [
-        "ai-robotics-space"
-      ],
-      "page": "/videos/how-a-rocket-feels-motion-without-gps/",
-      "youtube": "https://www.youtube.com/shorts/KCuEGOjADBM"
-    },
-    {
-      "id": "ECiRRllOnTw",
-      "title": "What's Safe to Share With AI vs. Never Share",
-      "published": "2026-12-21T00:54:04+00:00",
-      "short": true,
-      "topics": [
-        "ai-robotics-space"
-      ],
-      "page": "/videos/whats-safe-to-share-with-ai-vs-never-share/",
-      "youtube": "https://www.youtube.com/shorts/ECiRRllOnTw"
-    },
-    {
-      "id": "LNeeK0s5Txg",
-      "title": "Human + AI Password Automation, Done Safely",
-      "published": "2026-12-21T00:53:34+00:00",
-      "short": true,
-      "topics": [
-        "ai-robotics-space"
-      ],
-      "page": "/videos/human-ai-password-automation-done-safely/",
-      "youtube": "https://www.youtube.com/shorts/LNeeK0s5Txg"
-    },
-    {
-      "id": "Jc55tDKgg3k",
-      "title": "2 Password Vault Traps Beginners Fall Into",
-      "published": "2026-12-21T00:53:00+00:00",
-      "short": true,
-      "topics": [
-        "ai-robotics-space"
-      ],
-      "page": "/videos/2-password-vault-traps-beginners-fall-into/",
-      "youtube": "https://www.youtube.com/shorts/Jc55tDKgg3k"
-    },
-    {
-      "id": "GKhvG2hz7bE",
-      "title": "3 Rules for Self-Hosting a Password Vault",
-      "published": "2026-12-21T00:52:21+00:00",
-      "short": true,
-      "topics": [
-        "home-labs",
-        "backups"
-      ],
-      "page": "/videos/3-rules-for-self-hosting-a-password-vault/",
-      "youtube": "https://www.youtube.com/shorts/GKhvG2hz7bE"
-    },
-    {
-      "id": "phC5-kNE3GU",
-      "title": "How Zero-Knowledge Password Vaults Actually Work",
-      "published": "2026-12-21T00:51:22+00:00",
-      "short": true,
-      "topics": [],
-      "page": "/videos/how-zero-knowledge-password-vaults-actually-work/",
-      "youtube": "https://www.youtube.com/shorts/phC5-kNE3GU"
-    },
-    {
-      "id": "XWHekkWdPYE",
-      "title": "How a Rocket Knows Which Way Is Up (Without GPS)",
-      "published": "2026-12-21T00:41:34+00:00",
+      "id": "3vbW5Dilq_s",
+      "title": "How to Prompt AI: The 4-Part Blueprint for Better Answers",
+      "published": "2026-12-21T17:04:33+00:00",
       "short": false,
       "topics": [
         "ai-robotics-space"
       ],
-      "page": "/videos/how-a-rocket-knows-which-way-is-up-without-gps/",
-      "youtube": "https://www.youtube.com/watch?v=XWHekkWdPYE"
+      "page": "/videos/how-to-prompt-ai/",
+      "youtube": "https://www.youtube.com/watch?v=3vbW5Dilq_s"
     }
   ]
 }
