@@ -9,7 +9,8 @@
       "topics": [
         "ai-robotics-space"
       ],
-      "slug": "pitch-roll-yaw-explained-in-18-seconds"
+      "slug": "pitch-roll-yaw-explained-in-18-seconds",
+      "length": "0:18"
     },
     {
       "id": "KCuEGOjADBM",
@@ -20,7 +21,8 @@
       "topics": [
         "ai-robotics-space"
       ],
-      "slug": "how-a-rocket-feels-motion-without-gps"
+      "slug": "how-a-rocket-feels-motion-without-gps",
+      "length": "0:40"
     },
     {
       "id": "ECiRRllOnTw",
@@ -43,7 +45,8 @@
       "topics": [
         "ai-robotics-space"
       ],
-      "slug": "human-ai-password-automation-done-safely"
+      "slug": "human-ai-password-automation-done-safely",
+      "length": "0:32"
     },
     {
       "id": "Jc55tDKgg3k",
@@ -54,7 +57,8 @@
       "topics": [
         "ai-robotics-space"
       ],
-      "slug": "2-password-vault-traps-beginners-fall-into"
+      "slug": "2-password-vault-traps-beginners-fall-into",
+      "length": "0:19"
     },
     {
       "id": "GKhvG2hz7bE",
@@ -66,7 +70,8 @@
         "home-labs",
         "backups"
       ],
-      "slug": "3-rules-for-self-hosting-a-password-vault"
+      "slug": "3-rules-for-self-hosting-a-password-vault",
+      "length": "0:29"
     },
     {
       "id": "phC5-kNE3GU",
@@ -75,7 +80,8 @@
       "description": "How zero-knowledge vaults work: your phone unlocks it, and the server only holds locked gibberish.\n\nFull video: https://youtu.be/g33kfvwWa2o\nMore at https://wannaknowtech.com\n\nThe narration in this video uses an AI-generated voice.\n\n#PasswordManager #Encryption",
       "short": true,
       "topics": [],
-      "slug": "how-zero-knowledge-password-vaults-actually-work"
+      "slug": "how-zero-knowledge-password-vaults-actually-work",
+      "length": "0:24"
     },
     {
       "id": "XWHekkWdPYE",
@@ -86,7 +92,8 @@
       "topics": [
         "ai-robotics-space"
       ],
-      "slug": "how-a-rocket-knows-which-way-is-up-without-gps"
+      "slug": "how-a-rocket-knows-which-way-is-up-without-gps",
+      "length": "2:28"
     },
     {
       "id": "Y-aEufpvRDI",
