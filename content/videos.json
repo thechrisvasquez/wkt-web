@@ -1,6 +1,94 @@
 {
   "videos": [
     {
+      "id": "UOQTRuU-CvA",
+      "title": "Pitch, Roll & Yaw Explained in 18 Seconds",
+      "published": "2026-12-21T00:56:16+00:00",
+      "description": "Pitch, roll, yaw: three ways a rocket can spin, each around its own fixed axis.\n\nFull video: https://youtu.be/XWHekkWdPYE\nMore at https://wannaknowtech.com\n\nThe narration in this video uses an AI-generated voice.\n\n#RocketScience #Physics",
+      "short": true,
+      "topics": [
+        "ai-robotics-space"
+      ],
+      "slug": "pitch-roll-yaw-explained-in-18-seconds"
+    },
+    {
+      "id": "KCuEGOjADBM",
+      "title": "How a Rocket Feels Motion Without GPS",
+      "published": "2026-12-21T00:55:41+00:00",
+      "description": "No GPS, no horizon, still knows which way is up. A tiny weight on springs is how a rocket feels every push.\n\nFull video: https://youtu.be/XWHekkWdPYE\nMore at https://wannaknowtech.com\n\nThe narration in this video uses an AI-generated voice.\n\n#Aerospace #Engineering",
+      "short": true,
+      "topics": [
+        "ai-robotics-space"
+      ],
+      "slug": "how-a-rocket-feels-motion-without-gps"
+    },
+    {
+      "id": "ECiRRllOnTw",
+      "title": "What's Safe to Share With AI vs. Never Share",
+      "published": "2026-12-21T00:54:04+00:00",
+      "description": "Safe to share with AI: errors, app names, setup checklists. Never share: passwords, vault files, keys and tokens.\n\nFull video: https://youtu.be/Y-aEufpvRDI\nMore at https://wannaknowtech.com\n\nThe narration in this video uses an AI-generated voice.\n\n#AI #PasswordSecurity",
+      "short": true,
+      "topics": [
+        "ai-robotics-space"
+      ],
+      "length": "0:10",
+      "slug": "whats-safe-to-share-with-ai-vs-never-share"
+    },
+    {
+      "id": "LNeeK0s5Txg",
+      "title": "Human + AI Password Automation, Done Safely",
+      "published": "2026-12-21T00:53:34+00:00",
+      "description": "Human + AI, done safely: ask, verify, then automate. You stay in the loop and your keys stay in your vault.\n\nFull video: https://youtu.be/Y-aEufpvRDI\nMore at https://wannaknowtech.com\n\nThe narration in this video uses an AI-generated voice.\n\n#AI #PasswordSecurity",
+      "short": true,
+      "topics": [
+        "ai-robotics-space"
+      ],
+      "slug": "human-ai-password-automation-done-safely"
+    },
+    {
+      "id": "Jc55tDKgg3k",
+      "title": "2 Password Vault Traps Beginners Fall Into",
+      "published": "2026-12-21T00:53:00+00:00",
+      "description": "Two password vault traps: the manual reset loop, and pasting things you don't understand into an AI chat.\n\nFull video: https://youtu.be/Y-aEufpvRDI\nMore at https://wannaknowtech.com\n\nThe narration in this video uses an AI-generated voice.\n\n#PasswordSecurity #AI",
+      "short": true,
+      "topics": [
+        "ai-robotics-space"
+      ],
+      "slug": "2-password-vault-traps-beginners-fall-into"
+    },
+    {
+      "id": "GKhvG2hz7bE",
+      "title": "3 Rules for Self-Hosting a Password Vault",
+      "published": "2026-12-21T00:52:21+00:00",
+      "description": "Self-hosting a password vault? Three rules: HTTPS, private remote access, and backups you've actually tested.\n\nFull video: https://youtu.be/g33kfvwWa2o\nMore at https://wannaknowtech.com\n\nThe narration in this video uses an AI-generated voice.\n\n#SelfHosted #PasswordManager",
+      "short": true,
+      "topics": [
+        "home-labs",
+        "backups"
+      ],
+      "slug": "3-rules-for-self-hosting-a-password-vault"
+    },
+    {
+      "id": "phC5-kNE3GU",
+      "title": "How Zero-Knowledge Password Vaults Actually Work",
+      "published": "2026-12-21T00:51:22+00:00",
+      "description": "How zero-knowledge vaults work: your phone unlocks it, and the server only holds locked gibberish.\n\nFull video: https://youtu.be/g33kfvwWa2o\nMore at https://wannaknowtech.com\n\nThe narration in this video uses an AI-generated voice.\n\n#PasswordManager #Encryption",
+      "short": true,
+      "topics": [],
+      "slug": "how-zero-knowledge-password-vaults-actually-work"
+    },
+    {
+      "id": "XWHekkWdPYE",
+      "title": "How a Rocket Knows Which Way Is Up (Without GPS)",
+      "published": "2026-12-21T00:41:34+00:00",
+      "description": "No road, no horizon you can trust, and no guarantee GPS gets through. So how does a rocket know which way it's pointing and how hard it's accelerating?\n\nThis video breaks down the IMU, the inertial measurement unit, explained plainly: how an accelerometer feels push, how a gyroscope tracks pitch, roll and yaw, how dead reckoning lets a rocket map its own flight from the inside, why tiny sensor errors add up into drift, and why rocket IMUs are built differently from the one in your phone.\n\nNext up: why rockets launch from different coasts.\n\nMore at https://wannaknowtech.com\n\nThe narration in this video uses an AI-generated voice.\n\n0:00 No GPS, No Horizon\n0:20 The Accelerometer\n0:40 Pitch, Roll & Yaw\n0:59 Dead Reckoning\n1:16 The Catch: Drift\n1:38 Phone vs. Rocket IMU\n2:00 Quick Recap\n2:11 Up Next: Launch Sites\n2:22 End Screen\n\n#Aerospace #Engineering",
+      "short": false,
+      "topics": [
+        "ai-robotics-space"
+      ],
+      "slug": "how-a-rocket-knows-which-way-is-up-without-gps"
+    },
+    {
       "id": "Y-aEufpvRDI",
       "title": "Automate Your Password Vault (Without Relying on AI)",
       "published": "2026-12-20T15:08:44+00:00",
