@@ -12,7 +12,7 @@ It is a lightweight static site: plain HTML, CSS, and vanilla JavaScript, with n
 - **Videos:** `content/videos.json` lists every video. Each one gets a page at `/videos/<slug>/` and a spot on `/videos/` and its topic pages.
 - **Generator:** `build.py` reads those files and writes the `.html` pages, `sitemap.xml`, and `robots.txt`. No dependencies.
 - **Checks:** `scripts/check.py` runs the build, checks every internal link and anchor, checks brand copy for consistency, and scans the repo for leaked secrets or personal data.
-- **Publishing:** on every push to `main`, GitHub Actions runs the same checks and deploys the assembled `_site/` folder to GitHub Pages, served on `wannaknowtech.com`.
+- **Publishing:** `main` holds only the source files. On every push to `main`, GitHub Actions runs `scripts/check.py`, which builds the pages and assembles them into `_site/`, then deploys `_site/` to GitHub Pages, served on `wannaknowtech.com`. The generated pages are not committed.
 
 ## How it updates
 
