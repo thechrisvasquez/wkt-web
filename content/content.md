@@ -32,7 +32,7 @@ Main nav: Videos · Topics · About · Follow
 | X | https://x.com/WannaKnowTech |
 | Instagram | https://www.instagram.com/wannaknow.tech/ |
 | TikTok | https://www.tiktok.com/@wannaknowtech |
-| GitHub | https://github.com/thechrisvasquez/wkt-web |
+| GitHub | https://github.com/wannaknowtech/wkt-web |
 
 No Facebook link (there is no WKT Facebook page).
 
@@ -359,7 +359,7 @@ Link buttons, in this order:
 2. **X**: Quick tips and tech talk → https://x.com/WannaKnowTech
 3. **Instagram**: Short clips and explainers → https://www.instagram.com/wannaknow.tech/
 4. **TikTok**: Short clips and explainers → https://www.tiktok.com/@wannaknowtech
-5. **GitHub**: How this site is built, checked and published → https://github.com/thechrisvasquez/wkt-web
+5. **GitHub**: How this site is built, checked and published → https://github.com/wannaknowtech/wkt-web
 
 Small line under the buttons: wannaknowtech.com
 

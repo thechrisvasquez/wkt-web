@@ -23,7 +23,7 @@ SOCIAL = [("YouTube", YT), ("X", "https://x.com/WannaKnowTech"),
           ("Instagram", "https://www.instagram.com/wannaknow.tech/"),
           ("TikTok", "https://www.tiktok.com/@wannaknowtech")]
 # Shown on /links/ only; the home Follow tiles and footer icons stay the four socials.
-GITHUB = ("GitHub", "https://github.com/thechrisvasquez/wkt-web")
+GITHUB = ("GitHub", "https://github.com/wannaknowtech/wkt-web")
 
 kit = open(KIT, encoding="utf-8").read()
 # Shared brand copy lives in content/brand.json; scripts/check.py keeps the built pages in step with it.

@@ -2,7 +2,7 @@
 
 The public website for **Wanna Know Tech**: "Tech explained. Plainly." Short, jargon-free explainers on how interesting technology actually works, from home labs, networking, and mini PCs to maker projects, AI, robotics, and space.
 
-Source for the site: <https://github.com/thechrisvasquez/wkt-web>
+Source for the site: <https://github.com/wannaknowtech/wkt-web>
 
 ## How it's built
 
