@@ -1,15 +1,89 @@
 {
   "videos": [
     {
-      "id": "3vbW5Dilq_s",
-      "title": "How to Prompt AI: The 4-Part Blueprint for Better Answers",
-      "published": "2026-12-21T17:04:33+00:00",
+      "id": "XRuubthH4Lg",
+      "title": "Every US Launch Coast Unlocks a Different Orbit",
+      "published": "2026-12-21T22:01:25+00:00",
+      "short": true,
+      "topics": [],
+      "page": "/videos/every-us-launch-coast-unlocks-a-different-orbit/",
+      "youtube": "https://www.youtube.com/shorts/XRuubthH4Lg"
+    },
+    {
+      "id": "WOewLF3Dg_s",
+      "title": "Why Florida Launches East and California Launches South",
+      "published": "2026-12-21T22:01:02+00:00",
+      "short": true,
+      "topics": [
+        "ai-robotics-space"
+      ],
+      "page": "/videos/why-florida-launches-east-and-california-launches-south/",
+      "youtube": "https://www.youtube.com/shorts/WOewLF3Dg_s"
+    },
+    {
+      "id": "O3LycBiDlBE",
+      "title": "Why Rockets Get a Free Speed Boost From Earth's Spin",
+      "published": "2026-12-21T22:00:16+00:00",
+      "short": true,
+      "topics": [
+        "ai-robotics-space"
+      ],
+      "page": "/videos/why-rockets-get-a-free-speed-boost-from-earths-spin/",
+      "youtube": "https://www.youtube.com/shorts/O3LycBiDlBE"
+    },
+    {
+      "id": "kQG6HKJra-o",
+      "title": "Why US Rockets Launch From Different Coasts",
+      "published": "2026-12-21T21:58:57+00:00",
       "short": false,
       "topics": [
         "ai-robotics-space"
       ],
-      "page": "/videos/how-to-prompt-ai/",
-      "youtube": "https://www.youtube.com/watch?v=3vbW5Dilq_s"
+      "page": "/videos/why-us-rockets-launch-from-different-coasts/",
+      "youtube": "https://www.youtube.com/watch?v=kQG6HKJra-o"
+    },
+    {
+      "id": "XoFZ7E-dOzI",
+      "title": "How Dead Reckoning Works (And Why Sensors Drift)",
+      "published": "2026-12-21T20:39:33+00:00",
+      "short": true,
+      "topics": [],
+      "page": "/videos/how-dead-reckoning-works-and-why-sensors-drift/",
+      "youtube": "https://www.youtube.com/shorts/XoFZ7E-dOzI"
+    },
+    {
+      "id": "TLzzEDFnovs",
+      "title": "Before & After: Fix a Weak AI Prompt",
+      "published": "2026-12-21T20:37:08+00:00",
+      "short": true,
+      "topics": [
+        "backups",
+        "ai-robotics-space"
+      ],
+      "page": "/videos/before-after-fix-a-weak-ai-prompt/",
+      "youtube": "https://www.youtube.com/shorts/TLzzEDFnovs"
+    },
+    {
+      "id": "dgRjf74OAIU",
+      "title": "The 4-Part Blueprint for Better AI Prompts",
+      "published": "2026-12-21T20:36:38+00:00",
+      "short": true,
+      "topics": [
+        "ai-robotics-space"
+      ],
+      "page": "/videos/the-4-part-blueprint-for-better-ai-prompts/",
+      "youtube": "https://www.youtube.com/shorts/dgRjf74OAIU"
+    },
+    {
+      "id": "MmazbkBPWyA",
+      "title": "Vague Prompt? AI Just Guesses",
+      "published": "2026-12-21T20:36:00+00:00",
+      "short": true,
+      "topics": [
+        "ai-robotics-space"
+      ],
+      "page": "/videos/vague-prompt-ai-just-guesses/",
+      "youtube": "https://www.youtube.com/shorts/MmazbkBPWyA"
     }
   ]
 }
