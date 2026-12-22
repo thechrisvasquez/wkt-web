@@ -104,9 +104,18 @@ def icon(name, cls="ico"):
     return f'<svg class="{cls}" aria-hidden="true" focusable="false"><use href="#i-{name}"/></svg>'
 
 # ---- partials
+
+# Thumbnail URLs carry a content hash, so browsers load a refreshed thumbnail right away.
+_THUMB_V = {}
+def thumb_url(name):
+    if name not in _THUMB_V:
+        p = os.path.join(ROOT, "assets", "thumbs", name)
+        _THUMB_V[name] = hashlib.sha256(open(p, "rb").read()).hexdigest()[:8] if os.path.exists(p) else "0"
+    return f"/assets/thumbs/{name}?v={_THUMB_V[name]}"
+
 def srcset(i):
     i = E(i)
-    return (f'src="/assets/thumbs/{i}-640.webp" srcset="/assets/thumbs/{i}-640.webp 640w, /assets/thumbs/{i}.webp 960w"')
+    return (f'src="{thumb_url(i + "-640.webp")}" srcset="{thumb_url(i + "-640.webp")} 640w, {thumb_url(i + ".webp")} 960w"')
 
 def facade(i, sizes, eager=False):
     t = E(BY_ID[i]["title"])
@@ -129,7 +138,7 @@ def short_card(i, summary=False):
     summ = f'<p>{qt(i, s)}</p>' if summary and s else ""
     chip = f'<span class="chip" aria-hidden="true">{E(l)}</span>' if l else ""
     return (f'<li class="scard reveal"><a class="phone" href="{shorts(E(i))}" aria-label="{E(t)}">'
-            f'<img src="/assets/thumbs/{E(i)}.webp" width="540" height="960" alt="" loading="lazy" decoding="async">'
+            f'<img src="{thumb_url(E(i) + ".webp")}" width="540" height="960" alt="" loading="lazy" decoding="async">'
             f'<span class="play" aria-hidden="true">{icon("play")}</span>{chip}</a>'
             f'<h3><a href="/videos/{vslug(i)}/">{qt(i, t)}</a></h3>{summ}</li>')
 
@@ -276,11 +285,11 @@ TOPIC_PAGES = {
 def topic_video(i, short, note):
     if short:
         t, _, l = SHORT[i]
-        img = f'<img src="/assets/thumbs/{E(i)}.webp" width="540" height="960" alt="" loading="lazy" decoding="async">'
+        img = f'<img src="{thumb_url(E(i) + ".webp")}" width="540" height="960" alt="" loading="lazy" decoding="async">'
         url, kind = shorts(E(i)), '<span class="kind">· Short</span>'
     else:
         t, _, l = REG[i]
-        img = f'<img src="/assets/thumbs/{E(i)}-640.webp" width="640" height="360" alt="" loading="lazy" decoding="async">'
+        img = f'<img src="{thumb_url(E(i) + "-640.webp")}" width="640" height="360" alt="" loading="lazy" decoding="async">'
         url, kind = watch(E(i)), ""
     n = f' <span class="note">{q(note)}</span>' if note else ""
     chip = f'<span class="chip" aria-hidden="true">{E(l)}</span>' if l else ""
@@ -381,9 +390,9 @@ pages["index.html"] = page("/", q(BRAND["home_title"]),
 # ---- Videos
 videos = hero(q("All the videos"), q("Full explainers and quick Shorts. New ones go up on YouTube first."),
     f'<p class="cta"><a class="btn primary" href="{YT}?sub_confirmation=1">{icon("youtube")}{q("Subscribe on YouTube")}</a></p>', path="/videos/") + f"""
-<section class="sec wrap" id="start-here">{sec_head("01", q("Start here"), q(VIDEOS_START_NOTE))}{steps(START)}</section>
-<section class="sec wrap">{sec_head("02", q("Full videos"))}<ul class="vgrid">{"".join(video_card(i, summary=True) for i in FULL)}</ul></section>
-<section class="sec wrap">{sec_head("03", q("Shorts"))}<ul class="sgrid five">{"".join(short_card(i, summary=True) for i in SHORTS_ALL)}</ul></section>
+<section class="sec wrap">{sec_head("01", q("Full videos"))}<ul class="vgrid">{"".join(video_card(i, summary=True) for i in FULL)}</ul></section>
+<section class="sec wrap">{sec_head("02", q("Shorts"))}<ul class="sgrid five">{"".join(short_card(i, summary=True) for i in SHORTS_ALL)}</ul></section>
+<section class="sec wrap" id="start-here">{sec_head("03", q("Start here"), q(VIDEOS_START_NOTE))}{steps(START)}</section>
 <section class="sec wrap"><a class="bigcta glow reveal" href="{YT}">{icon("youtube", "ico big")}<span>{q("Watch everything on YouTube")}</span>{icon("arrow", "ico go")}</a></section>
 """
 pages["videos/index.html"] = page("/videos/", q("Videos | Wanna Know Tech"),
@@ -500,7 +509,7 @@ for v in VIDEOS:
     date = f"{day:%b} {day.day}, {day.year}"
     if short:
         player = (f'<div class="player short"><a class="phone facade" href="{yt}" aria-label="Play: {title}" data-id="{i}" data-title="{title}">'
-                  f'<img src="/assets/thumbs/{i}.webp" width="540" height="960" alt="" fetchpriority="high" decoding="async">'
+                  f'<img src="{thumb_url(i + ".webp")}" width="540" height="960" alt="" fetchpriority="high" decoding="async">'
                   f'<span class="play" aria-hidden="true">{icon("play")}</span></a></div>')
     else:
         player = f'<div class="player">{facade(i, "(min-width: 1000px) 900px, 92vw", eager=True)}</div>'
@@ -518,7 +527,7 @@ for v in VIDEOS:
 </section>
 """
     meta = E(" ".join(desc.split())[:155]) or title
-    thumb = f"{SITE}/assets/thumbs/{i}.webp"
+    thumb = SITE + thumb_url(f"{i}.webp")
     size = (540, 960) if short else (960, 540)
     video = {"@context": "https://schema.org", "@type": "VideoObject", "name": v["title"],
              "description": " ".join(desc.split()) or v["title"], "thumbnailUrl": [thumb],

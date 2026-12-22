@@ -26,9 +26,9 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Check the channel feed for new uploads
+      - name: Check the channel for new uploads and changed thumbnails
         run: |
-          pip install --quiet pillow
+          pip install --quiet pillow yt-dlp
           python3 scripts/sync_youtube.py
       - name: Build and check the site
         run: python3 scripts/check.py

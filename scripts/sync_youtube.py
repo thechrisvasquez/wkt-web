@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""Pull new Wanna Know Tech uploads from the public YouTube RSS feed into content/videos.json.
-No API key. Existing videos keep their stored title, summary, length and curated flag;
-only their description and published date follow YouTube. New videos get thumbnails in
-assets/thumbs/ and topics from the keyword map in content/youtube.json.
-Writes content/new-videos.json only when there are new videos. Safe to run again: no change, no diff.
-Needs Pillow for thumbnails.  Run: python3 scripts/sync_youtube.py"""
-import io, json, os, re, sys, urllib.request
+"""Pull every public Wanna Know Tech upload (regular videos and Shorts) into content/videos.json.
+No API key. The full uploads playlist is read with yt-dlp, which is not limited to the 15 newest
+items of the RSS feed; the RSS feed is merged in when it answers, and used alone if yt-dlp fails.
+Existing videos keep their stored summary and curated flag. Titles of videos that are not curated
+follow YouTube; description and published date always follow YouTube. Missing lengths are filled in.
+Thumbnails in assets/thumbs/ are compared with the current YouTube thumbnail on every run and
+replaced when YouTube has a different image. New videos also get topics from the keyword map in
+content/youtube.json. Writes content/new-videos.json only when there are new videos.
+Safe to run again: no change, no diff.
+Needs Pillow for thumbnails and yt-dlp for the full list.  Run: python3 scripts/sync_youtube.py"""
+import datetime, io, json, os, re, subprocess, sys, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from slugs import slugify
 import xml.etree.ElementTree as ET
@@ -41,10 +45,9 @@ def topics_for(text, topic_map):
             if any(re.search(r"(?<!\w)" + re.escape(w.lower()) + r"(?!\w)", text) for w in words)]
 
 def save_thumbnails(i, short):
-    from PIL import Image
+    """Save the current YouTube thumbnail. Returns True when a file was written (new or changed)."""
+    from PIL import Image, ImageChops, ImageStat
     names = [f"{i}.webp"] if short else [f"{i}.webp", f"{i}-640.webp"]
-    if all(os.path.exists(os.path.join(THUMBS, n)) for n in names):
-        return
     if short:  # vertical Shorts thumbnail, fall back to a center crop of the 16:9 one
         try:
             _, raw = get(f"https://i.ytimg.com/vi/{i}/oardefault.jpg")
@@ -62,8 +65,68 @@ def save_thumbnails(i, short):
             _, raw = get(f"https://i.ytimg.com/vi/{i}/hqdefault.jpg")
         img = Image.open(io.BytesIO(raw)).convert("RGB")
         sizes = [(names[0], (960, 540)), (names[1], (640, 360))]
+
+    def changed(path, fresh):
+        if not os.path.exists(path):
+            return True
+        old = Image.open(path).convert("RGB")
+        if old.size != fresh.size:
+            return True
+        # Re-encoding the same picture differs by well under 1; a new thumbnail differs by far more.
+        return sum(ImageStat.Stat(ImageChops.difference(old, fresh)).mean) / 3 > 4
+
+    wrote = False
     for name, size in sizes:
-        img.resize(size, Image.LANCZOS).save(os.path.join(THUMBS, name), "WEBP", quality=82, method=6)
+        fresh = img.resize(size, Image.LANCZOS)
+        path = os.path.join(THUMBS, name)
+        if changed(path, fresh):
+            fresh.save(path, "WEBP", quality=82, method=6)
+            wrote = True
+    return wrote
+
+def uploads_from_ytdlp(channel_id):
+    """Every public upload in the channel uploads playlist, with full metadata."""
+    playlist = "UU" + channel_id[2:]
+    r = subprocess.run(["yt-dlp", "--skip-download", "--ignore-errors", "--no-warnings",
+                        "-j", f"https://www.youtube.com/playlist?list={playlist}"],
+                       capture_output=True, text=True, timeout=900)
+    out = []
+    for line in r.stdout.splitlines():
+        try:
+            d = json.loads(line)
+        except ValueError:
+            continue
+        if d.get("availability") not in (None, "public"):
+            continue
+        if not d.get("timestamp"):
+            continue
+        out.append(dict(
+            id=d["id"],
+            title=re.sub(r"\s*#shorts\s*$", "", (d.get("title") or "").strip(), flags=re.I),
+            published=datetime.datetime.fromtimestamp(d["timestamp"], datetime.timezone.utc).isoformat(),
+            description=clean_description(d.get("description")),
+            short=d.get("media_type") == "short",
+            length=fmt_length(int(d["duration"])) if d.get("duration") else ""))
+    return out
+
+def uploads_from_rss(channel_id):
+    """The 15 newest uploads from the public RSS feed, or [] when the feed does not answer."""
+    try:
+        _, raw = get(f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}")
+        entries = ET.fromstring(raw).findall("a:entry", NS)
+    except Exception as e:
+        print(f"RSS feed unavailable: {e}")
+        return []
+    out = []
+    for e in entries:
+        out.append(dict(
+            id=e.find("yt:videoId", NS).text,
+            title=re.sub(r"\s*#shorts\s*$", "", e.find("a:title", NS).text.strip(), flags=re.I),
+            published=e.find("a:published", NS).text,
+            description=clean_description(e.find("m:group/m:description", NS).text),
+            short="/shorts/" in e.find("a:link", NS).get("href", ""),
+            length=""))
+    return out
 
 def fmt_length(sec):
     h, m, s = sec // 3600, sec % 3600 // 60, sec % 60
@@ -104,22 +167,40 @@ def main():
     data = json.load(open(DATA, encoding="utf-8")) if os.path.exists(DATA) else {"videos": []}
     known = {v["id"]: v for v in data["videos"]}
 
-    _, raw = get(f"https://www.youtube.com/feeds/videos.xml?channel_id={cfg['channel_id']}")
-    entries = ET.fromstring(raw).findall("a:entry", NS)
+    try:
+        found = uploads_from_ytdlp(cfg["channel_id"])
+    except Exception as e:
+        print(f"yt-dlp unavailable: {e}")
+        found = []
+    source = "uploads playlist"
+    by_id = {u["id"]: u for u in found}
+    for u in uploads_from_rss(cfg["channel_id"]):  # RSS wins for the newest items when it answers
+        prev = by_id.get(u["id"], {})
+        by_id[u["id"]] = {**prev, **u, "length": prev.get("length", "") or u["length"]}
+    if not found:
+        source = "RSS feed only"
+    entries = list(by_id.values())
     if not entries:
-        sys.exit("FAIL: feed has no entries")
+        sys.exit("FAIL: no uploads found (yt-dlp and RSS both failed)")
+    if found and len(found) < len([v for v in known.values()]):
+        print(f"note: playlist lists {len(found)} uploads, {len(known)} stored; stored videos are kept")
 
-    new = []
+    new, refreshed = [], []
     for e in entries:
-        i = e.find("yt:videoId", NS).text
+        i, title, published, desc, short = e["id"], e["title"], e["published"], e["description"], e["short"]
         if not re.fullmatch(r"[A-Za-z0-9_-]{11}", i):
             sys.exit(f"FAIL: unexpected video id {i!r}")
-        title = re.sub(r"\s*#shorts\s*$", "", e.find("a:title", NS).text.strip(), flags=re.I)
-        published = e.find("a:published", NS).text
-        desc = clean_description(e.find("m:group/m:description", NS).text)
-        short = "/shorts/" in e.find("a:link", NS).get("href", "")
         if i in known:
             known[i].update(published=published, description=desc)
+            if title and not known[i].get("curated"):
+                known[i]["title"] = title
+            if e.get("length"):
+                known[i]["length"] = e["length"]
+            try:
+                if save_thumbnails(i, known[i]["short"]):
+                    refreshed.append(i)
+            except Exception as ex:
+                print(f"thumbnail check failed for {i}: {ex}")
             continue
         # For topics, drop hashtags (most descriptions repeat the same ones) and the AI narration
         # disclaimer, so a video that only mentions an AI voice is not filed under AI.
@@ -128,7 +209,7 @@ def main():
         clean_for_topics = re.sub(r"#\w+", "", clean_for_topics)
         v = dict(id=i, title=title, published=published, description=desc, short=short,
                  topics=topics_for(title + "\n" + clean_for_topics, cfg["topics"]))
-        length = fetch_length(i)
+        length = e.get("length") or fetch_length(i)
         if length:
             v["length"] = length
         save_thumbnails(i, short)
@@ -162,7 +243,9 @@ def main():
                         youtube=("https://www.youtube.com/shorts/" if v["short"] else "https://www.youtube.com/watch?v=") + v["id"])
                    for v in new]
         open(NEW, "w", encoding="utf-8").write(json.dumps({"videos": listing}, indent=2, ensure_ascii=False) + "\n")
-    print(f"feed: {len(entries)} videos, new: {len(new)}, total stored: {len(videos)}")
+    print(f"{source}: {len(entries)} videos, new: {len(new)}, thumbnails refreshed: {len(refreshed)}, total stored: {len(videos)}")
+    for i in refreshed:
+        print(f"THUMB {i} {known[i]['title']}")
     for v in new:
         print(f"NEW {v['id']} {v['title']}")
 

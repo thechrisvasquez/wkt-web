@@ -16,7 +16,7 @@ It is a lightweight static site: plain HTML, CSS, and vanilla JavaScript, with n
 
 ## How it updates
 
-- New uploads on the [Wanna Know Tech YouTube channel](https://www.youtube.com/@WannaKnowTech) sync automatically every hour from the channel's public RSS feed (no API key), via `.github/workflows/youtube-sync.yml`.
+- New uploads on the [Wanna Know Tech YouTube channel](https://www.youtube.com/@WannaKnowTech) sync automatically every hour from the channel's public uploads list (no API key), and thumbnails are refreshed when they change on YouTube, via `.github/workflows/youtube-sync.yml`.
 - Emails and external links (outside YouTube and `wannaknowtech.com`) are stripped automatically from synced video descriptions.
 
 ## Build and check locally
