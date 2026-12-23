@@ -30,7 +30,6 @@ Main nav: Videos · Topics · About · Follow
 | YouTube Shorts tab | https://www.youtube.com/@WannaKnowTech/shorts |
 | YouTube subscribe | https://www.youtube.com/@WannaKnowTech?sub_confirmation=1 |
 | X | https://x.com/WannaKnowTech |
-| Instagram | https://www.instagram.com/wannaknow.tech/ |
 | TikTok | https://www.tiktok.com/@wannaknowtech |
 | GitHub | https://github.com/wannaknowtech/wkt-web |
 
@@ -121,7 +120,7 @@ Cards (title, one line, link):
 
 **Heading:** Find Wanna Know Tech everywhere
 **Body:** Short clips and quick tips land on the socials. The full videos live on YouTube.
-**Buttons:** YouTube · X · Instagram · TikTok (targets in the link table above)
+**Buttons:** YouTube · X · TikTok (targets in the link table above)
 **Link:** All links → `/links/`
 
 ---
@@ -348,7 +347,7 @@ From home labs and mini PCs to maker projects, AI, robotics, and space, if it's 
 ## 12. Links / Follow (`/links/`)
 
 **SEO title:** Links | Wanna Know Tech
-**Meta description:** Find Wanna Know Tech on YouTube, X, Instagram, TikTok and GitHub.
+**Meta description:** Find Wanna Know Tech on YouTube, X, TikTok and GitHub.
 
 **Headline:** Wanna Know Tech, everywhere
 
@@ -357,9 +356,8 @@ From home labs and mini PCs to maker projects, AI, robotics, and space, if it's 
 Link buttons, in this order:
 1. **YouTube**: Full videos and Shorts → https://www.youtube.com/@WannaKnowTech
 2. **X**: Quick tips and tech talk → https://x.com/WannaKnowTech
-3. **Instagram**: Short clips and explainers → https://www.instagram.com/wannaknow.tech/
-4. **TikTok**: Short clips and explainers → https://www.tiktok.com/@wannaknowtech
-5. **GitHub**: How this site is built, checked and published → https://github.com/wannaknowtech/wkt-web
+3. **TikTok**: Short clips and explainers → https://www.tiktok.com/@wannaknowtech
+4. **GitHub**: How this site is built, checked and published → https://github.com/wannaknowtech/wkt-web
 
 Small line under the buttons: wannaknowtech.com
 
@@ -391,7 +389,7 @@ Draft copy, only if a contact form is approved:
 Left: logo (small) + **Wanna Know Tech**
 Line: Tech explained. Plainly.
 Links: Videos (`/videos/`) · Topics (`/topics/`) · About (`/about/`) · Links (`/links/`)
-Social icons: YouTube · X · Instagram · TikTok (targets above)
+Social icons: YouTube · X · TikTok (targets above)
 Bottom line: © 2026 Wanna Know Tech
 
 ---

@@ -20,9 +20,8 @@ CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';
        "base-uri 'self'; form-action 'self'; upgrade-insecure-requests")
 YT = "https://www.youtube.com/@WannaKnowTech"
 SOCIAL = [("YouTube", YT), ("X", "https://x.com/WannaKnowTech"),
-          ("Instagram", "https://www.instagram.com/wannaknow.tech/"),
           ("TikTok", "https://www.tiktok.com/@wannaknowtech")]
-# Shown on /links/ only; the home Follow tiles and footer icons stay the four socials.
+# Shown on /links/ only; the home Follow tiles and footer icons stay the three socials.
 GITHUB = ("GitHub", "https://github.com/wannaknowtech/wkt-web")
 
 kit = open(KIT, encoding="utf-8").read()
@@ -90,13 +89,12 @@ ICONS = {
  "ai-robotics-space": '<path d="M12 3c3 2.5 4.5 6 4.5 10l-2 3h-5l-2-3C7.5 9 9 5.5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9.5 19.5 12 21l2.5-1.5"/>',
  "youtube": '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/>',
  "x": '<path d="M4 4l16 16M20 4 4 20"/>',
- "instagram": '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>',
  "tiktok": '<path d="M13 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M13 4c.5 2.6 2.4 4.3 5 4.5"/>',
  "github": '<path d="m8.5 7-5 5 5 5"/><path d="m15.5 7 5 5-5 5"/>',
  "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
  "play": '<path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/>',
 }
-SOCIAL_ICON = {"YouTube": "youtube", "X": "x", "Instagram": "instagram", "TikTok": "tiktok", "GitHub": "github"}
+SOCIAL_ICON = {"YouTube": "youtube", "X": "x", "TikTok": "tiktok", "GitHub": "github"}
 SPRITE = '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + "".join(
     f'<symbol id="i-{k}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{v}</symbol>'
     for k, v in ICONS.items()) + "</svg>"
@@ -419,7 +417,7 @@ pages["about/index.html"] = page("/about/", q("About | Wanna Know Tech"),
     q("Wanna Know Tech breaks down how interesting tech actually works. One idea per video, no jargon."), about, current="/about/")
 
 # ---- Links
-DESC = {"YouTube": "Full videos and Shorts", "X": "Quick tips and tech talk", "Instagram": "Short clips and explainers", "TikTok": "Short clips and explainers",
+DESC = {"YouTube": "Full videos and Shorts", "X": "Quick tips and tech talk", "TikTok": "Short clips and explainers",
         "GitHub": "How this site is built, checked and published"}
 links = f"""<section class="phero links-hero"><div class="grid-bg" aria-hidden="true"></div><div class="wrap">
 <div class="logo-glow"><img src="/assets/logo-512.png?v={LOGO_V}" width="200" height="200" alt="Wanna Know Tech logo" fetchpriority="high"></div>
@@ -427,7 +425,7 @@ links = f"""<section class="phero links-hero"><div class="grid-bg" aria-hidden="
 {social_tiles(DESC, SOCIAL + [GITHUB])}
 <p class="small">{q("wannaknowtech.com")}</p></div></section>"""
 pages["links/index.html"] = page("/links/", q("Links | Wanna Know Tech"),
-    q("Find Wanna Know Tech on YouTube, X, Instagram, TikTok and GitHub."), links, current="/links/")
+    q("Find Wanna Know Tech on YouTube, X, TikTok and GitHub."), links, current="/links/")
 
 # ---- 404 (no SEO title/description in the kit)
 nf = f"""<section class="phero notfound"><div class="grid-bg" aria-hidden="true"></div><div class="wrap">
