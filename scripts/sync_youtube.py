@@ -13,9 +13,12 @@ Missing lengths are filled in. Thumbnails in assets/thumbs/ are compared with th
 thumbnail on every run and replaced when YouTube has a different image. New videos also get topics
 from the keyword map in content/youtube.json. Writes content/new-videos.json only when there are
 new videos. If no source answers, nothing is written and the run ends without an error, so the next
-hourly run tries again. Safe to run again: no change, no diff.
+hourly run tries again. Every video ID is checked
+against YouTube's oEmbed endpoint: a new video is added only when it is reachable, and a stored video
+is removed only when YouTube says it is gone. --verify-only checks the stored IDs without writing and
+exits 1 if any is gone. Safe to run again: no change, no diff.
 Needs Pillow for thumbnails; yt-dlp is optional.  Run: python3 scripts/sync_youtube.py"""
-import datetime, io, json, os, re, subprocess, sys, time, urllib.request
+import datetime, io, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 from urllib.parse import parse_qs
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from slugs import slugify
@@ -34,6 +37,40 @@ NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/sche
 def get(url):
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
         return r.status, r.read()
+
+OEMBED = "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={}&format=json"
+GONE = (400, 401, 403, 404)  # oEmbed answers these for deleted, private or invalid videos
+
+def reachable(i):
+    """True when YouTube's oEmbed endpoint serves the video, False when it says the video is gone,
+    None when the answer is unclear (network error, 429 or 5xx), so a blip never drops a video."""
+    for attempt in (1, 2):
+        try:
+            return get(OEMBED.format(i))[0] == 200
+        except urllib.error.HTTPError as e:
+            if e.code in GONE:
+                return False
+            why = f"HTTP {e.code}"
+        except Exception as e:
+            why = str(e)
+        if attempt == 1:
+            time.sleep(3)
+    print(f"WARN: could not check video {i} ({why})")
+    return None
+
+def verify_only():
+    """Check every video ID in content/videos.json and content/new-videos.json without writing.
+    Exits 1 if any video is gone, so the sync workflow stops before it commits."""
+    ids = []
+    for path in (DATA, NEW):
+        if os.path.exists(path):
+            ids += [v["id"] for v in json.load(open(path, encoding="utf-8"))["videos"]]
+    ids = list(dict.fromkeys(ids))
+    gone = [i for i in ids if reachable(i) is False]
+    for i in gone:
+        print(f"GONE {i} is not reachable on YouTube", file=sys.stderr)
+    print(f"verify: {len(ids)} video ids checked, {len(ids) - len(gone)} reachable or unchecked, {len(gone)} gone")
+    sys.exit(1 if gone else 0)
 
 def clean_description(text):
     """Drop email addresses and links that are not YouTube or wannaknowtech.com."""
@@ -383,6 +420,10 @@ def main():
             d, day, age = video_details(i)
             desc = d or ""
             published = estimate_published(day, age, now)
+        ok = reachable(i)
+        if ok is not True:  # gone, or not verifiable yet: do not add a reference that may be broken
+            print(f"SKIP new video {i} {title}: " + ("not reachable on YouTube" if ok is False else "could not verify"))
+            continue
         # For topics, drop hashtags (most descriptions repeat the same ones) and the AI narration
         # disclaimer, so a video that only mentions an AI voice is not filed under AI.
         clean_for_topics = re.sub(r"(?i)\bthe narration in this video uses an ai-generated voice\.?", "", desc)
@@ -420,6 +461,17 @@ def main():
             if length:
                 v["length"] = length
 
+    dropped = [i for i in known if reachable(i) is False]
+    for i in dropped:
+        print(f"SKIP stored video {i} {known[i]['title']}: not reachable on YouTube, removed")
+        del known[i]
+    new = [v for v in new if v["id"] in known]
+    if dropped and not new and os.path.exists(NEW):  # keep the last new-video list free of removed videos
+        listing = json.load(open(NEW, encoding="utf-8"))
+        kept = [v for v in listing["videos"] if v["id"] not in dropped]
+        if len(kept) != len(listing["videos"]):
+            open(NEW, "w", encoding="utf-8").write(json.dumps({"videos": kept}, indent=2, ensure_ascii=False) + "\n")
+
     videos = sorted(known.values(), key=lambda v: (v["published"], v["id"]), reverse=True)
     out = json.dumps({"videos": videos}, indent=2, ensure_ascii=False) + "\n"
     if not os.path.exists(DATA) or open(DATA, encoding="utf-8").read() != out:
@@ -439,4 +491,4 @@ def main():
         print(f"NEW {v['id']} {v['title']}")
 
 if __name__ == "__main__":
-    main()
+    verify_only() if "--verify-only" in sys.argv[1:] else main()
